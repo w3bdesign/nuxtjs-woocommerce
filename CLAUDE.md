@@ -9,7 +9,8 @@ Headless WooCommerce storefront: Nuxt 4 (`app/` directory, SSR), Vue 3.5 `<scrip
 ```sh
 pnpm install && pnpm nuxt prepare   # .npmrc sets ignore-scripts, so postinstall's `nuxt prepare` does not run on its own
 pnpm dev                            # http://localhost:3000
-pnpm typecheck                      # vue-tsc, strict; fails on unknown components/directives in templates
+pnpm typecheck                      # nuxt typecheck (vue-tsc, strict); fails on unknown components/directives.
+                                    # Not `vue-tsc --noEmit`: the root tsconfig only has project references, so that checks nothing.
 pnpm lint                           # ESLint flat config via @nuxt/eslint, --max-warnings 0
 pnpm build && pnpm preview          # production build in .output/
 pnpm test:e2e                       # Playwright, desktop + Pixel 7 projects

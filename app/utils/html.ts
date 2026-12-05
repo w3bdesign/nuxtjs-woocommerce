@@ -37,7 +37,10 @@ function collectText(parent: Node, out: string[]): void {
  */
 export function stripHtml(html?: string | null): string {
   if (!html) return "";
+  // Typed nullable: DOMPurify returns null when it has no usable DOM.
+  const fragment = DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true });
+  if (!fragment) return "";
   const out: string[] = [];
-  collectText(DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true }), out);
+  collectText(fragment, out);
   return out.join("").replace(/\s+/g, " ").trim();
 }

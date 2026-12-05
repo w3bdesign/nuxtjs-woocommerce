@@ -10,6 +10,9 @@ const { min = 1, max, disabled = false, label = "Quantity", size = "md" } = defi
 }>();
 
 const id = useId();
+// Fixed widths, not aspect-square: an aspect-ratio width only resolves after the flex row stretches
+// the buttons to full height, too late for the fieldset's own width, so the + used to overflow it.
+const buttonWidth = computed(() => (size === "sm" ? "w-9" : "w-14"));
 const canDecrement = computed(() => !disabled && quantity.value > min);
 const canIncrement = computed(() => !disabled && (max == null || quantity.value < max));
 
@@ -28,13 +31,14 @@ function onInput(event: Event) {
 
 <template>
   <fieldset
-    class="m-0 inline-flex min-w-0 items-stretch rounded-xs border border-line-strong p-0"
+    class="m-0 inline-flex shrink-0 items-stretch rounded-xs border border-line-strong p-0"
     :class="[size === 'sm' ? 'h-9' : 'h-14', disabled && 'opacity-60']"
     :aria-label="label"
   >
     <button
       type="button"
-      class="grid aspect-square place-items-center text-ink-2 transition-colors hover:text-ink disabled:opacity-35"
+      class="grid shrink-0 place-items-center text-ink-2 transition-colors hover:text-ink disabled:opacity-35"
+      :class="buttonWidth"
       :disabled="!canDecrement"
       :aria-label="`Decrease ${label.toLowerCase()}`"
       @click="step(-1)"
@@ -55,7 +59,8 @@ function onInput(event: Event) {
     >
     <button
       type="button"
-      class="grid aspect-square place-items-center text-ink-2 transition-colors hover:text-ink disabled:opacity-35"
+      class="grid shrink-0 place-items-center text-ink-2 transition-colors hover:text-ink disabled:opacity-35"
+      :class="buttonWidth"
       :disabled="!canIncrement"
       :aria-label="`Increase ${label.toLowerCase()}`"
       @click="step(1)"

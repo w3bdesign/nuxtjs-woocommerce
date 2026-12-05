@@ -66,7 +66,7 @@ export const useCartStore = defineStore(
         if (data) apply(pick(data));
         return data;
       } catch (e) {
-        error.value = e instanceof Error ? e.message : "Something went wrong updating your bag.";
+        error.value = e instanceof Error ? e.message : "Something went wrong updating your cart.";
         throw e;
       }
     }
@@ -82,7 +82,7 @@ export const useCartStore = defineStore(
         status.value = "ready";
       } catch (e) {
         status.value = "error";
-        error.value = e instanceof Error ? e.message : "Could not load your bag.";
+        error.value = e instanceof Error ? e.message : "Could not load your cart.";
       }
     }
 

@@ -10,7 +10,7 @@
     </main>
     <LayoutFooter />
     <LayoutMenu />
-    <!-- Bag state lives in localStorage + the client session, so render it client-side only. -->
+    <!-- Cart state lives in localStorage + the client session, so render it client-side only. -->
     <ClientOnly>
       <LazyCartDrawer />
     </ClientOnly>

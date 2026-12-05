@@ -7,10 +7,10 @@
 
 A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tailwind CSS v4.
 
-![Home page on desktop: large headline, chartreuse featured-product plate, photo band and category index](docs/screenshots/home-desktop.png)
+![Home page on desktop: logo and menu, a large photo with a black caption bar, and the product grid](docs/screenshots/home-desktop.png)
 
 <p>
-  <img src="docs/screenshots/product-desktop.png" alt="Product page on desktop with price, stock status, quantity stepper and Add to bag button" width="72%" />
+  <img src="docs/screenshots/product-desktop.png" alt="Product page on desktop with price, stock status, quantity stepper and Add to cart button" width="72%" />
   <img src="docs/screenshots/home-mobile.png" alt="Home page on a phone" width="25%" />
 </p>
 
@@ -34,9 +34,10 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - Editorial design with light and dark mode, self-hosted fonts via `@nuxt/fonts`, and icons via `@nuxt/icon` (Lucide)
 - Nuxt Apollo with a single client and one WooCommerce session cookie; cart mutations return the updated cart directly
 - Same-origin GraphQL proxy (`server/api/graphql.post.ts`), so the store works without CORS headers on the WordPress side
-- Pinia setup store with `pinia-plugin-persistedstate`, so the bag survives reloads
+- Pinia setup store with `pinia-plugin-persistedstate`, so the cart survives reloads
 - Simple and variable products, stock status, and sale prices
-- Slide-over bag built on the native `<dialog>` element
+- Slide-over cart built on the native `<dialog>` element
+- Product filters on `/products`: category, max price, size and colour, plus sorting
 - Cash-on-delivery checkout with vee-validate and Yup
 - Algolia search via `@nuxtjs/algolia`
 - ESLint (`@nuxt/eslint`), Playwright end-to-end tests, and a GitHub Actions pull-request gate (lint, typecheck, build, e2e)
@@ -49,6 +50,8 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - [wp-graphql](https://wordpress.org/plugins/wp-graphql) Exposes GraphQL for WordPress.
 - [wp-graphql-woocommerce](https://github.com/wp-graphql/wp-graphql-woocommerce) Adds WooCommerce functionality to a WPGraphQL schema. Currently only confirmed to be working with version 0.62 of this plugin.
 - [wp-algolia-woo-indexer](https://github.com/w3bdesign/wp-algolia-woo-indexer) WordPress plugin coded by me. Sends WooCommerce products to Algolia. Required for search to work.
+
+The product filters read the WooCommerce attributes `pa_size` and `pa_color` (Products → Attributes, with slugs `size` and `color`). Create both attributes, even if no product uses them yet: without them WPGraphQL has no `allPaSizes` / `allPaColors` fields and the `/products` query fails.
 
 Optional plugin:
 
@@ -102,6 +105,7 @@ The current release has been tested and is confirmed working with the following 
 | `pnpm typecheck` | Strict type check of `.ts` and `.vue` files with vue-tsc |
 | `pnpm lint` / `pnpm lint:fix` | ESLint (flat config via `@nuxt/eslint`) |
 | `pnpm format` | Prettier |
+| `pnpm test` / `pnpm test:watch` | Vitest unit tests for price parsing and the product filters (no network needed) |
 | `pnpm test:e2e` | Playwright tests on desktop and Pixel 7, against the live store (no orders are placed) |
 
 ## Project structure
@@ -118,7 +122,8 @@ app/
   stores/cart.ts        Pinia cart store
   types/woo.ts          WooCommerce types
 server/api/graphql.post.ts   Same-origin GraphQL proxy
-tests/                  Playwright end-to-end tests
+tests/                  Playwright end-to-end tests (*.spec.ts)
+tests/unit/             Vitest unit tests (*.test.ts)
 ```
 
 ## Design system
@@ -129,7 +134,7 @@ The look is documented in [DESIGN.md](DESIGN.md), with a machine-readable copy i
 
 `.github/workflows/ci.yml` runs on every pull request to `master` or `develop` and on every push to `master`:
 
-1. **Typecheck, lint & build**: `pnpm typecheck` (vue-tsc), `pnpm lint` (fails on any warning) and `pnpm build`
+1. **Typecheck, lint & build**: `pnpm typecheck` (vue-tsc), `pnpm lint` (fails on any warning), `pnpm test` (Vitest unit tests) and `pnpm build`
 2. **End-to-end**: Playwright against the production build
 
 Add `PUBLIC_GRAPHQL_URL`, `PUBLIC_ALGOLIA_INDEX_NAME`, `ALGOLIA_APPLICATION_ID` and `ALGOLIA_SEARCH_API_KEY` as repository secrets. To block merging when types fail, mark **Typecheck, lint & build** as a required status check under _Settings → Branches → Branch protection rules_.

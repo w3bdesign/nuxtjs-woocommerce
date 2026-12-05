@@ -5,8 +5,8 @@
  * reads colour, type and motion from here.
  */
 @theme {
-  --color-paper: oklch(0.975 0.004 250);
-  --color-paper-2: oklch(0.945 0.006 250);
+  --color-paper: oklch(1 0 0);
+  --color-paper-2: oklch(0.965 0.003 250);
   --color-ink: oklch(0.19 0.02 265);
   --color-ink-2: oklch(0.42 0.018 265);
   --color-line: oklch(0.19 0.02 265 / 0.12);
@@ -19,15 +19,15 @@
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(2.75rem, 1.4rem + 5.6vw, 6rem);
-  --text-display--line-height: 0.92;
-  --text-display--letter-spacing: -0.04em;
-  --text-headline: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
-  --text-headline--line-height: 1;
-  --text-headline--letter-spacing: -0.035em;
-  --text-title: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
-  --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.02em;
+  --text-display: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-headline: clamp(1.5rem, 1.3rem + 0.9vw, 2.25rem);
+  --text-headline--line-height: 1.15;
+  --text-headline--letter-spacing: -0.015em;
+  --text-title: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.01em;
 
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -95,7 +95,6 @@
   h1, h2, h3 {
     font-family: var(--font-display);
     text-wrap: balance;
-    font-variation-settings: "wdth" 88;
   }
 
   p {

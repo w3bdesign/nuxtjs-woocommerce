@@ -30,6 +30,19 @@ export interface ProductSummary {
   salePrice?: string | null;
 }
 
+/** A taxonomy term (category, colour or size) as returned by WPGraphQL. */
+export interface Term {
+  name: string;
+  slug: string;
+}
+
+/** A list product with the fields the /products filters use. */
+export interface FilterableProduct extends ProductSummary {
+  productCategories?: { nodes: Term[] } | null;
+  allPaColors?: { nodes: Term[] } | null;
+  allPaSizes?: { nodes: Term[] } | null;
+}
+
 export interface Product extends ProductSummary {
   description?: string | null;
   shortDescription?: string | null;

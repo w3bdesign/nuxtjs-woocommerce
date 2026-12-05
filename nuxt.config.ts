@@ -57,7 +57,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: "en" },
       meta: [
         { name: "description", content: "A headless WooCommerce storefront built with Nuxt 4 and Vue 3." },
-        { name: "theme-color", content: "#f4f6f8" },
+        { name: "theme-color", content: "#ffffff" },
       ],
       link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
     },

@@ -13,7 +13,7 @@ const open = useMenu();
       </div>
       <nav aria-label="Mobile" class="flex-1 px-4 py-6">
         <ul>
-          <li v-for="link in [{ to: '/', label: 'Home' }, ...NAV_LINKS]" :key="link.to" class="border-b border-line">
+          <li v-for="link in NAV_LINKS" :key="link.to" class="border-b border-line">
             <NuxtLink
               :to="link.to"
               class="flex items-center justify-between py-4 font-display text-title font-bold aria-[current=page]:underline"
@@ -24,10 +24,6 @@ const open = useMenu();
           </li>
         </ul>
       </nav>
-      <p class="px-4 pb-6 text-xs text-ink-2">
-        Open source on
-        <a :href="SOURCE_URL" class="underline" target="_blank" rel="noopener">GitHub</a>
-      </p>
     </template>
   </BaseSheet>
 </template>

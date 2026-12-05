@@ -25,7 +25,7 @@ watch(count, (next, prev) => {
     class="sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300"
     :class="scrolled ? 'border-line bg-paper/85 backdrop-blur-md' : 'border-transparent bg-paper'"
   >
-    <div class="shell flex h-16 items-center gap-6">
+    <div class="shell flex h-16 items-center gap-3 md:h-20 md:gap-6">
       <button
         type="button"
         class="-ml-2 grid size-10 place-items-center md:hidden"
@@ -36,12 +36,16 @@ watch(count, (next, prev) => {
         <Icon name="lucide:menu" class="size-5" />
       </button>
 
-      <NuxtLink to="/" class="font-display text-lg font-extrabold tracking-[-0.03em] whitespace-nowrap [font-variation-settings:'wdth'_80]">
-        Nuxt WooCommerce
+      <NuxtLink
+        to="/"
+        aria-label="Nuxt WooCommerce home"
+        class="flex items-center font-display text-lg font-extrabold tracking-[-0.02em] whitespace-nowrap md:text-xl"
+      >
+        <LayoutLogo mark-class="h-6 md:h-8" />
       </NuxtLink>
 
-      <nav aria-label="Primary" class="ml-6 hidden md:block">
-        <ul class="flex items-center gap-7 text-sm">
+      <nav aria-label="Primary" class="ml-auto hidden md:block">
+        <ul class="flex items-center gap-7 text-[0.9375rem] font-medium">
           <li v-for="link in NAV_LINKS" :key="link.to">
             <NuxtLink
               :to="link.to"
@@ -53,25 +57,27 @@ watch(count, (next, prev) => {
         </ul>
       </nav>
 
-      <div class="ml-auto flex items-center gap-1">
+      <div class="ml-auto flex items-center gap-1 md:ml-2">
         <NuxtLink to="/search" class="grid size-10 place-items-center text-ink-2 hover:text-ink md:hidden" aria-label="Search">
           <Icon name="lucide:search" class="size-5" />
         </NuxtLink>
         <button
           type="button"
-          class="-mr-2 flex h-10 items-center gap-2 rounded-xs px-2 text-sm font-medium"
-          :aria-label="`Open bag, ${count} ${count === 1 ? 'item' : 'items'}`"
+          class="relative -mr-2 flex h-10 items-center gap-2 rounded-xs px-2 text-sm font-medium"
+          :aria-label="`Open cart, ${count} ${count === 1 ? 'item' : 'items'}`"
           @click="drawerOpen = true"
         >
-          <span class="hidden sm:inline">Bag</span>
+          <Icon name="lucide:shopping-cart" class="size-5" />
+          <span class="hidden sm:inline">Cart</span>
+          <!-- Below sm the badge sits on the icon's corner so the bar fits a 360px phone. -->
           <ClientOnly>
             <span
-              class="price grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-semibold"
+              class="price grid place-items-center rounded-full text-xs font-semibold absolute -top-0.5 -right-1 h-5 min-w-5 px-1 sm:static sm:h-6 sm:min-w-6 sm:px-1.5"
               :class="[count > 0 ? 'bg-accent text-accent-ink' : 'bg-paper-2 text-ink-2', bump && 'animate-bump']"
               @animationend="bump = false"
             >{{ count }}</span>
             <template #fallback>
-              <span class="grid h-6 min-w-6 place-items-center rounded-full bg-paper-2 px-1.5 text-xs text-ink-2">0</span>
+              <span class="grid place-items-center rounded-full bg-paper-2 text-xs text-ink-2 absolute -top-0.5 -right-1 h-5 min-w-5 px-1 sm:static sm:h-6 sm:min-w-6 sm:px-1.5">0</span>
             </template>
           </ClientOnly>
         </button>

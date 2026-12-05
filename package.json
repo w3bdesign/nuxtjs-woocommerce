@@ -12,6 +12,8 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "nuxt typecheck",
     "format": "prettier --write \"**/*.{ts,vue,css}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
@@ -25,6 +27,7 @@
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {

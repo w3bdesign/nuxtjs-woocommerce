@@ -1,8 +1,9 @@
 import type { ApolloClient, DocumentNode, NormalizedCacheObject } from "@apollo/client/core";
-import type { Category, Product, ProductSummary } from "~/types/woo";
+import type { Category, FilterableProduct, Product, ProductSummary } from "~/types/woo";
 import {
   CATEGORIES_QUERY,
   CATEGORY_PRODUCTS_QUERY,
+  FILTERABLE_PRODUCTS_QUERY,
   PRODUCT_QUERY,
   PRODUCTS_QUERY,
 } from "~/graphql/queries";
@@ -37,6 +38,16 @@ export function useProducts(first = 24) {
   return useWooQuery<{ products: { nodes: ProductSummary[] } }, ProductSummary[]>(
     `products-${first}`,
     PRODUCTS_QUERY,
+    { first },
+    (d) => d.products.nodes,
+  );
+}
+
+/** Products with their categories, colours and sizes, for the filterable /products page. */
+export function useFilterableProducts(first = 100) {
+  return useWooQuery<{ products: { nodes: FilterableProduct[] } }, FilterableProduct[]>(
+    `filterable-products-${first}`,
+    FILTERABLE_PRODUCTS_QUERY,
     { first },
     (d) => d.products.nodes,
   );

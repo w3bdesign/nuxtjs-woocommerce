@@ -51,7 +51,8 @@ export function formatMoney(value: number, currency: string, locale: string): st
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
-    minimumFractionDigits: 0,
+    // Whole amounts drop the decimals ("699 kr"); anything else shows two ("699,50 kr", not "699,5 kr").
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
     maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
   }).format(value);
 }

@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@apollo/client':
         specifier: 3.14.1
-        version: 3.14.1(graphql-ws@6.4.3(crossws@0.4.17(srvx@1.0.8))(graphql@16.15.0))(graphql@16.15.0)(react@19.3.1)
+        version: 3.14.1(graphql-ws@6.4.3(crossws@0.4.17(srvx@1.0.8))(graphql@16.15.0))(graphql@17.1.0)(react@19.3.1)
       '@nuxt/fonts':
         specifier: ^1.2.2
         version: 1.2.2(@babel/parser@7.29.17)(@devframes/agentic@1.4.0)(@nuxt/schema@4.7.1)(cac@7.1.1)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(jiti@2.7.0)(lightningcss@1.33.0)(magic-string@1.4.5)(mlly@1.8.2)(postcss@8.5.34)(rolldown@1.3.4)(rollup@4.69.3)(srvx@1.0.8)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -30,8 +30,8 @@ importers:
         specifier: ^1.0.3
         version: 1.0.3(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.3.4)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       graphql:
-        specifier: ^16.14.2
-        version: 16.15.0
+        specifier: ^17.1.0
+        version: 17.1.0
       htmlparser2:
         specifier: ^12.0.0
         version: 12.0.0
@@ -2994,6 +2994,10 @@ packages:
     resolution: {integrity: sha512-32kz9FecohDiC/tgcViwnRXM7HFBVTPiW7pHO+DikKOI5KjhU/jNULOReXsrFqt2WAYbE9xFXsTffJw6iTO8qw==}
     engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
 
+  graphql@17.1.0:
+    resolution: {integrity: sha512-JKCOa7rSQNrket/JFhuua86hljUO+IIpyUHfKxlKD6FEfbrLX8jc1FDrA0KPKI+s8OspBCF/5npYccAICHXPpQ==}
+    engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
+
   gzip-size@7.0.0:
     resolution: {integrity: sha512-O1Ld7Dr+nqPnmGpdhzLmMTQ4vAsD+rHwMm1NLUmoUFFymBOMKxCCrtDxqdBRYXdeEPEi3SyoR4TizJLQrnKBNA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
@@ -5041,6 +5045,28 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
+  '@apollo/client@3.14.1(graphql-ws@6.4.3(crossws@0.4.17(srvx@1.0.8))(graphql@16.15.0))(graphql@17.1.0)(react@19.3.1)':
+    dependencies:
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
+      '@wry/caches': 1.0.1
+      '@wry/equality': 0.5.7
+      '@wry/trie': 0.5.0
+      graphql: 17.1.0
+      graphql-tag: 2.12.7(graphql@17.1.0)
+      hoist-non-react-statics: 3.3.2
+      optimism: 0.18.1
+      prop-types: 15.8.1
+      rehackt: 0.1.0(react@19.3.1)
+      symbol-observable: 4.0.0
+      ts-invariant: 0.10.3
+      tslib: 2.9.1
+      zen-observable-ts: 1.2.5
+    optionalDependencies:
+      graphql-ws: 6.4.3(crossws@0.4.17(srvx@1.0.8))(graphql@16.15.0)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+
   '@babel/code-frame@7.29.17':
     dependencies:
       '@babel/helper-validator-identifier': 7.29.17
@@ -5471,6 +5497,10 @@ snapshots:
   '@graphql-typed-document-node/core@3.2.0(graphql@16.15.0)':
     dependencies:
       graphql: 16.15.0
+
+  '@graphql-typed-document-node/core@3.2.0(graphql@17.1.0)':
+    dependencies:
+      graphql: 17.1.0
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -8221,6 +8251,11 @@ snapshots:
       graphql: 16.15.0
       tslib: 2.9.1
 
+  graphql-tag@2.12.7(graphql@17.1.0):
+    dependencies:
+      graphql: 17.1.0
+      tslib: 2.9.1
+
   graphql-ws@6.4.3(crossws@0.4.17(srvx@1.0.8))(graphql@16.15.0):
     dependencies:
       graphql: 16.15.0
@@ -8228,6 +8263,8 @@ snapshots:
       crossws: 0.4.17(srvx@1.0.8)
 
   graphql@16.15.0: {}
+
+  graphql@17.1.0: {}
 
   gzip-size@7.0.0:
     dependencies:

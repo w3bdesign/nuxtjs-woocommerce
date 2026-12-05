@@ -16,7 +16,7 @@
 
 ## Features
 
-- Nuxt 3 for server-side rendering and optimal performance
+- Nuxt 4 for server-side rendering and optimal performance
 - Vue 3 and Composition API with <script setup> syntax
 - Tailwind CSS for responsive and customizable design
 - Nuxt Apollo for efficient GraphQL integration

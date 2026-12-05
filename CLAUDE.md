@@ -12,15 +12,18 @@ pnpm dev                            # http://localhost:3000
 pnpm typecheck                      # nuxt typecheck (vue-tsc, strict); fails on unknown components/directives.
                                     # Not `vue-tsc --noEmit`: the root tsconfig only has project references, so that checks nothing.
 pnpm lint                           # ESLint flat config via @nuxt/eslint, --max-warnings 0
+pnpm test                           # Vitest unit tests in tests/unit (Node, no Nuxt, no network); pnpm test:watch to rerun on save
 pnpm build && pnpm preview          # production build in .output/
 pnpm test:e2e                       # Playwright, desktop + Pixel 7 projects
 pnpm test:e2e -g "home renders"     # single test by title
 pnpm test:e2e --project=desktop     # single device project
 ```
 
-Locally Playwright reuses a running `pnpm dev` (or starts one). With `CI` set it serves `.output/server/index.mjs`, building first if it is missing. The e2e tests run against the **live** backend in `.env` (`PUBLIC_GRAPHQL_URL`) and must never place an order. There are no unit tests.
+Locally Playwright reuses a running `pnpm dev` (or starts one). With `CI` set it serves `.output/server/index.mjs`, building first if it is missing. The e2e tests run against the **live** backend in `.env` (`PUBLIC_GRAPHQL_URL`) and must never place an order. Playwright ignores `tests/unit/`.
 
-CI (`.github/workflows/ci.yml`) runs typecheck, lint, build, then e2e on the build artifact. CodeQL and SonarCloud also scan PRs, and their findings get raised as review issues, so avoid regex-based HTML stripping and regexes that can backtrack.
+Unit tests (`tests/unit/*.test.ts`) cover pure logic: price parsing and formatting (`app/utils/price.ts`) and the `/products` filters (`app/utils/productFilters.ts`, `app/composables/useProductFilters.ts`). They run in plain Node without booting Nuxt, so any file they load must import what it uses explicitly (from `vue` or by path, `~` is aliased to `app/` in `vitest.config.ts`) instead of relying on auto-imports. Put new filter or price logic in those pure modules so it can be tested the same way.
+
+CI (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests, build, then e2e on the build artifact. CodeQL and SonarCloud also scan PRs, and their findings get raised as review issues, so avoid regex-based HTML stripping and regexes that can backtrack.
 
 ## Architecture
 

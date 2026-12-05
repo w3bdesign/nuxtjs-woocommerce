@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ProductSort } from "~/composables/useProductFilters";
+import type { ProductSort } from "~/utils/productFilters";
 
 useSeoMeta({ title: "Products", description: "Every product in the store." });
 

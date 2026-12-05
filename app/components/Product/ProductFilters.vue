@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FilterOption } from "~/composables/useProductFilters";
+import type { FilterOption } from "~/utils/productFilters";
 
 const selectedCategories = defineModel<string[]>("categories", { required: true });
 const selectedSizes = defineModel<string[]>("sizes", { required: true });

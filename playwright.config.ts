@@ -13,6 +13,8 @@ const ciServer = existsSync(SERVER_ENTRY) ? `node ${SERVER_ENTRY}` : `pnpm build
  */
 export default defineConfig({
   testDir: "./tests",
+  // tests/unit holds Vitest unit tests.
+  testIgnore: "unit/**",
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,

@@ -105,6 +105,7 @@ The current release has been tested and is confirmed working with the following 
 | `pnpm typecheck` | Strict type check of `.ts` and `.vue` files with vue-tsc |
 | `pnpm lint` / `pnpm lint:fix` | ESLint (flat config via `@nuxt/eslint`) |
 | `pnpm format` | Prettier |
+| `pnpm test` / `pnpm test:watch` | Vitest unit tests for price parsing and the product filters (no network needed) |
 | `pnpm test:e2e` | Playwright tests on desktop and Pixel 7, against the live store (no orders are placed) |
 
 ## Project structure
@@ -121,7 +122,8 @@ app/
   stores/cart.ts        Pinia cart store
   types/woo.ts          WooCommerce types
 server/api/graphql.post.ts   Same-origin GraphQL proxy
-tests/                  Playwright end-to-end tests
+tests/                  Playwright end-to-end tests (*.spec.ts)
+tests/unit/             Vitest unit tests (*.test.ts)
 ```
 
 ## Design system
@@ -132,7 +134,7 @@ The look is documented in [DESIGN.md](DESIGN.md), with a machine-readable copy i
 
 `.github/workflows/ci.yml` runs on every pull request to `master` or `develop` and on every push to `master`:
 
-1. **Typecheck, lint & build**: `pnpm typecheck` (vue-tsc), `pnpm lint` (fails on any warning) and `pnpm build`
+1. **Typecheck, lint & build**: `pnpm typecheck` (vue-tsc), `pnpm lint` (fails on any warning), `pnpm test` (Vitest unit tests) and `pnpm build`
 2. **End-to-end**: Playwright against the production build
 
 Add `PUBLIC_GRAPHQL_URL`, `PUBLIC_ALGOLIA_INDEX_NAME`, `ALGOLIA_APPLICATION_ID` and `ALGOLIA_SEARCH_API_KEY` as repository secrets. To block merging when types fail, mark **Typecheck, lint & build** as a required status check under _Settings → Branches → Branch protection rules_.

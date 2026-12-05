@@ -98,6 +98,7 @@ async function addToBag() {
         :on-sale="priced.onSale"
       />
 
+      <!-- Descriptions are sanitized with DOMPurify in useProduct() before they reach this component. -->
       <div v-if="showShort" class="prose-woo mt-6 text-sm" v-html="product.shortDescription" />
 
       <div class="mt-8 space-y-6 border-t border-line pt-8">

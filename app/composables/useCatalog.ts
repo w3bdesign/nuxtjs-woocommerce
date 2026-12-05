@@ -69,6 +69,12 @@ export function useProduct(slug: MaybeRefOrGetter<string>) {
     () => `product-${toValue(slug)}`,
     PRODUCT_QUERY,
     () => ({ slug: toValue(slug) }),
-    (d) => d.product,
+    // Descriptions are rendered with v-html, so sanitize them here, once, where the data enters the app.
+    (d) =>
+      d.product && {
+        ...d.product,
+        description: sanitizeHtml(d.product.description),
+        shortDescription: sanitizeHtml(d.product.shortDescription),
+      },
   );
 }

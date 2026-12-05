@@ -35,6 +35,7 @@
     "@nuxtjs/apollo": "5.0.0-alpha.16",
     "@pinia/nuxt": "^1.0.3",
     "graphql": "^16.14.2",
+    "isomorphic-dompurify": "^4.10.0",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
     "vee-validate": "^4.15.1",

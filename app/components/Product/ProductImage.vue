@@ -26,7 +26,8 @@ const src = computed(() => image?.sourceUrl || placeholderImage || "");
     height="1000"
     :style="viewTransition ? { viewTransitionName: viewTransition, viewTransitionClass: 'product-image' } : undefined"
   />
-  <div v-else class="grid size-full place-items-center text-ink-2" role="img" :aria-label="alt">
-    <Icon name="lucide:image" class="size-8" />
+  <div v-else class="grid size-full place-items-center text-ink-2">
+    <Icon name="lucide:image" class="size-8" aria-hidden="true" />
+    <span class="sr-only">{{ alt }}</span>
   </div>
 </template>

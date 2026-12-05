@@ -13,5 +13,5 @@ export const SOURCE_URL = "https://github.com/w3bdesign/nuxtjs-woocommerce";
 
 /** Strip tags from WooCommerce HTML for plain-text contexts (meta descriptions, alt text). */
 export function stripHtml(html: string | null | undefined): string {
-  return (html ?? "").replace(/<\/?[^>]+(>|$)/g, "").replace(/\s+/g, " ").trim();
+  return (html ?? "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 }

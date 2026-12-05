@@ -64,19 +64,19 @@ const onSubmit = handleSubmit(
   <form ref="form" novalidate class="space-y-10" @submit="onSubmit">
     <fieldset class="grid gap-5 sm:grid-cols-2">
       <legend class="mb-5 font-display text-title font-bold">Contact</legend>
-      <CheckoutField v-model="email" v-bind="emailAttrs" name="email" label="Email" type="email" autocomplete="email" :error="errors.email" full />
-      <CheckoutField v-model="phone" v-bind="phoneAttrs" name="phone" label="Phone" type="tel" autocomplete="tel" :error="errors.phone" full />
+      <CheckoutField v-model="email" v-bind="emailAttrs" name="email" label="Email" type="email" autocomplete="billing email" :error="errors.email" full />
+      <CheckoutField v-model="phone" v-bind="phoneAttrs" name="phone" label="Phone" type="tel" autocomplete="billing tel" :error="errors.phone" full />
     </fieldset>
 
     <fieldset class="grid gap-5 sm:grid-cols-2">
       <legend class="mb-5 font-display text-title font-bold">Delivery address</legend>
-      <CheckoutField v-model="firstName" v-bind="firstNameAttrs" name="firstName" label="First name" autocomplete="given-name" :error="errors.firstName" />
-      <CheckoutField v-model="lastName" v-bind="lastNameAttrs" name="lastName" label="Last name" autocomplete="family-name" :error="errors.lastName" />
-      <CheckoutField v-model="address1" v-bind="address1Attrs" name="address1" label="Street address" autocomplete="address-line1" :error="errors.address1" full />
-      <CheckoutField v-model="address2" v-bind="address2Attrs" name="address2" label="Apartment, suite, etc." autocomplete="address-line2" optional full />
-      <CheckoutField v-model="postcode" v-bind="postcodeAttrs" name="postcode" label="Postcode" autocomplete="postal-code" :error="errors.postcode" />
-      <CheckoutField v-model="city" v-bind="cityAttrs" name="city" label="Town or city" autocomplete="address-level2" :error="errors.city" />
-      <CheckoutField v-model="country" v-bind="countryAttrs" as="select" name="country" label="Country" autocomplete="country" :error="errors.country" full>
+      <CheckoutField v-model="firstName" v-bind="firstNameAttrs" name="firstName" type="text" label="First name" autocomplete="billing given-name" :error="errors.firstName" />
+      <CheckoutField v-model="lastName" v-bind="lastNameAttrs" name="lastName" type="text" label="Last name" autocomplete="billing family-name" :error="errors.lastName" />
+      <CheckoutField v-model="address1" v-bind="address1Attrs" name="address1" type="text" label="Street address" autocomplete="billing address-line1" :error="errors.address1" full />
+      <CheckoutField v-model="address2" v-bind="address2Attrs" name="address2" type="text" label="Apartment, suite, etc." autocomplete="billing address-line2" optional full />
+      <CheckoutField v-model="postcode" v-bind="postcodeAttrs" name="postcode" type="text" label="Postcode" autocomplete="billing postal-code" :error="errors.postcode" />
+      <CheckoutField v-model="city" v-bind="cityAttrs" name="city" type="text" label="Town or city" autocomplete="billing address-level2" :error="errors.city" />
+      <CheckoutField v-model="country" v-bind="countryAttrs" as="select" name="country" label="Country" autocomplete="billing country" :error="errors.country" full>
         <option v-for="c in COUNTRIES" :key="c.code" :value="c.code">{{ c.name }}</option>
       </CheckoutField>
     </fieldset>

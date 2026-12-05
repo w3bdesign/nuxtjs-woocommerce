@@ -39,6 +39,7 @@ function onBackdrop(event: MouseEvent) {
       : 'mr-auto -translate-x-full starting:open:-translate-x-full'"
     @close="open = false"
     @click="onBackdrop"
+    @keydown.esc.prevent="open = false"
   >
     <div class="flex h-full flex-col">
       <slot :close="() => (open = false)" />

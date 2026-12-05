@@ -26,9 +26,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div
+  <output
     class="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4"
-    role="status"
     aria-live="polite"
   >
     <TransitionGroup
@@ -50,5 +49,5 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </TransitionGroup>
-  </div>
+  </output>
 </template>

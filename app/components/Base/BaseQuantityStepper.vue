@@ -27,10 +27,9 @@ function onInput(event: Event) {
 </script>
 
 <template>
-  <div
-    class="inline-flex items-stretch rounded-xs border border-line-strong"
+  <fieldset
+    class="m-0 inline-flex min-w-0 items-stretch rounded-xs border border-line-strong p-0"
     :class="[size === 'sm' ? 'h-9' : 'h-14', disabled && 'opacity-60']"
-    role="group"
     :aria-label="label"
   >
     <button
@@ -63,5 +62,5 @@ function onInput(event: Event) {
     >
       <Icon name="lucide:plus" class="size-4" />
     </button>
-  </div>
+  </fieldset>
 </template>

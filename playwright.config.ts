@@ -1,11 +1,15 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const isCI = !!process.env.CI;
+const SERVER_ENTRY = ".output/server/index.mjs";
+// Reuse a build from an earlier CI step when there is one, otherwise build first.
+const ciServer = existsSync(SERVER_ENTRY) ? `node ${SERVER_ENTRY}` : `pnpm build && node ${SERVER_ENTRY}`;
 
 /**
  * Locally the tests reuse a running `pnpm dev`. On CI they run against the
- * production build produced by the `quality` job (`.output/`).
+ * production build (`.output/`), building it first if no earlier step did.
  */
 export default defineConfig({
   testDir: "./tests",
@@ -25,10 +29,10 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: isCI ? "node .output/server/index.mjs" : "pnpm dev",
+    command: isCI ? ciServer : "pnpm dev",
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !isCI,
-    timeout: 120_000,
+    timeout: 300_000,
     env: { PORT: String(PORT) },
   },
 });

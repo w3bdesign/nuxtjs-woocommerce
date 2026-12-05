@@ -19,8 +19,8 @@ useSeoMeta({
     <nav aria-label="Breadcrumb" class="mb-4 text-xs text-ink-2">
       <NuxtLink to="/categories" class="hover:text-ink hover:underline">Categories</NuxtLink>
     </nav>
-    <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-5">
-      <h1 class="text-display font-extrabold">{{ category?.name }}</h1>
+    <div class="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+      <h1 class="text-display font-bold">{{ category?.name }}</h1>
       <p v-if="category" class="price text-sm text-ink-2">
         {{ category.products.length }} {{ category.products.length === 1 ? "product" : "products" }}
       </p>

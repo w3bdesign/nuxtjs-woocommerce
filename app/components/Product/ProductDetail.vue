@@ -79,7 +79,7 @@ async function addToCart() {
     <div class="md:col-span-5 md:pt-4">
       <nav aria-label="Breadcrumb" class="text-xs text-ink-2">
         <ol class="flex items-center gap-1.5">
-          <li><NuxtLink to="/products" class="hover:text-ink hover:underline">Shop</NuxtLink></li>
+          <li><NuxtLink to="/products" class="hover:text-ink hover:underline">Products</NuxtLink></li>
           <template v-if="category">
             <li aria-hidden="true">/</li>
             <li><NuxtLink :to="`/category/${category.slug}`" class="hover:text-ink hover:underline">{{ category.name }}</NuxtLink></li>

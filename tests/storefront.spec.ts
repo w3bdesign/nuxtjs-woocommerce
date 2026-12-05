@@ -23,12 +23,11 @@ async function addCurrentProductToCart(page: Page) {
   return cart;
 }
 
-test("home renders hero, featured product and category index", async ({ page }) => {
+test("home renders hero and products", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Home · Nuxt WooCommerce");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("complementary", { name: "Featured product" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Browse by category" }).getByRole("link").first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "Products" }).getByRole("article").first()).toBeVisible();
 });
 
 test("prices are parsed from WooCommerce's localised strings", async ({ page }) => {

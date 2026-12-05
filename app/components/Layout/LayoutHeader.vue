@@ -25,7 +25,7 @@ watch(count, (next, prev) => {
     class="sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300"
     :class="scrolled ? 'border-line bg-paper/85 backdrop-blur-md' : 'border-transparent bg-paper'"
   >
-    <div class="shell flex h-16 items-center gap-3 md:gap-6">
+    <div class="shell flex h-16 items-center gap-3 md:h-20 md:gap-6">
       <button
         type="button"
         class="-ml-2 grid size-10 place-items-center md:hidden"
@@ -39,13 +39,13 @@ watch(count, (next, prev) => {
       <NuxtLink
         to="/"
         aria-label="Nuxt WooCommerce home"
-        class="font-display text-lg font-extrabold tracking-[-0.03em] whitespace-nowrap [font-variation-settings:'wdth'_80]"
+        class="flex items-center font-display text-lg font-extrabold tracking-[-0.02em] whitespace-nowrap md:text-xl"
       >
-        <LayoutLogo />
+        <LayoutLogo mark-class="h-6 md:h-8" />
       </NuxtLink>
 
-      <nav aria-label="Primary" class="ml-6 hidden md:block">
-        <ul class="flex items-center gap-7 text-sm">
+      <nav aria-label="Primary" class="ml-auto hidden md:block">
+        <ul class="flex items-center gap-7 text-[0.9375rem] font-medium">
           <li v-for="link in NAV_LINKS" :key="link.to">
             <NuxtLink
               :to="link.to"
@@ -57,7 +57,7 @@ watch(count, (next, prev) => {
         </ul>
       </nav>
 
-      <div class="ml-auto flex items-center gap-1">
+      <div class="ml-auto flex items-center gap-1 md:ml-2">
         <NuxtLink to="/search" class="grid size-10 place-items-center text-ink-2 hover:text-ink md:hidden" aria-label="Search">
           <Icon name="lucide:search" class="size-5" />
         </NuxtLink>

@@ -7,7 +7,7 @@
 
 A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tailwind CSS v4.
 
-![Home page on desktop: large headline, chartreuse featured-product plate, photo band and category index](docs/screenshots/home-desktop.png)
+![Home page on desktop: logo and menu, a large photo with a black caption bar, and the product grid](docs/screenshots/home-desktop.png)
 
 <p>
   <img src="docs/screenshots/product-desktop.png" alt="Product page on desktop with price, stock status, quantity stepper and Add to cart button" width="72%" />

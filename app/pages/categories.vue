@@ -6,18 +6,17 @@ const { data: categories, status } = await useCategories();
 
 <template>
   <div class="shell pt-10 lg:pt-16">
-    <h1 class="border-b border-ink pb-5 text-display font-extrabold">Categories</h1>
+    <h1 class="mb-10 text-display font-bold">Categories</h1>
 
-    <ul v-if="categories?.length">
-      <li v-for="category in categories" :key="category.slug" class="border-b border-line">
+    <ul v-if="categories?.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <li v-for="category in categories" :key="category.slug">
         <NuxtLink
           :to="`/category/${category.slug}`"
-          class="group flex items-baseline justify-between gap-6 py-6 transition-[padding] duration-300 ease-out-expo hover:pl-4 md:py-8"
+          class="group flex h-full items-center justify-between gap-4 rounded-sm border border-line px-6 py-5 transition-colors hover:border-ink"
         >
-          <span class="font-display text-headline font-extrabold group-hover:underline">{{ category.name }}</span>
-          <span class="price flex shrink-0 items-center gap-3 text-sm text-ink-2">
-            <template v-if="category.count">{{ category.count }} {{ category.count === 1 ? "product" : "products" }}</template>
-            <Icon name="lucide:arrow-right" class="size-5 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
+          <span class="text-lg font-semibold group-hover:underline">{{ category.name }}</span>
+          <span v-if="category.count" class="price shrink-0 text-sm text-ink-2">
+            {{ category.count }} {{ category.count === 1 ? "product" : "products" }}
           </span>
         </NuxtLink>
       </li>

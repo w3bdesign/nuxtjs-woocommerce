@@ -27,6 +27,10 @@ test("home renders hero and products", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Home · Nuxt WooCommerce");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const hero = page.getByRole("region", { name: "Featured interiors" });
+  await expect(hero).toBeVisible();
+  await page.getByRole("button", { name: "Next slide" }).click();
+  await expect(page.getByRole("button", { name: "Show slide 2" })).toHaveAttribute("aria-current", "true");
   await expect(page.getByRole("region", { name: "Products" }).getByRole("article").first()).toBeVisible();
 });
 

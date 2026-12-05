@@ -49,7 +49,7 @@ watch(count, (next, prev) => {
           <li v-for="link in NAV_LINKS" :key="link.to">
             <NuxtLink
               :to="link.to"
-              class="relative py-2 text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 aria-[current=page]:after:scale-x-100"
+              class="relative py-2 text-ink-2 transition-colors hover:text-ink focus-visible:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-500 after:ease-out-expo hover:after:scale-x-100 focus-visible:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none"
             >
               {{ link.label }}
             </NuxtLink>

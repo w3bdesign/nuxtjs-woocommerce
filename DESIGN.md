@@ -136,7 +136,7 @@ components:
 
 **Creative North Star: "The Plain Shop"**
 
-The storefront is a simple, familiar shop: a white page, the logo on the left and the menu on the right, one large photograph with a black caption bar on the home page, and products in a plain grid with the name and price centred under each image. It brings back the simplicity of the original Nuxt WooCommerce starter, while keeping the newer cart drawer, cart page and checkout. Near-black ink on white does almost all the work. One acid chartreuse is kept for a few small highlights: the cart count, the sale tag, the line just added to the cart, and the order-confirmed page.
+The storefront is a simple, familiar shop: a white page, the logo on the left and the menu on the right, a short, swipeable row of photographs with a black caption bar on the home page, and products in a plain grid with the name and price centred under each image. It brings back the simplicity of the original Nuxt WooCommerce starter, while keeping the newer cart drawer, cart page and checkout. Near-black ink on white does almost all the work. One acid chartreuse is kept for a few small highlights: the cart count, the sale tag, the line just added to the cart, and the order-confirmed page.
 
 Density is relaxed. Sections are separated by space, not by boxes or heavy rules. Depth is almost absent: surfaces are flat, corners are barely softened (2px), and the only lifted object is the slide-over cart drawer (and the toast that shares its layer). Motion is short and decisive: one expo-out curve, a 320ms base duration, a product image that morphs from grid plate to product page through View Transitions, and everything collapses to instant under reduced motion.
 
@@ -148,7 +148,7 @@ The brand layer is deliberately thin. Every colour, face, size and curve lives i
 - White and ink at roughly 95% of every screen; chartreuse only for small highlights.
 - 1px hairlines at ink-12% for structure; cart and checkout keep a full-ink rule under their titles.
 - Flat by default; one shadow (`lift`), reserved for overlays.
-- Simple, predictable layouts: a full-width hero, then even product grids.
+- Simple, predictable layouts: a full-width hero slider, then even product grids.
 
 ## Colors
 
@@ -203,7 +203,7 @@ Headings h1–h3 get `text-wrap: balance`; paragraphs get `text-wrap: pretty`. E
 
 One shared shell: centred, max 90rem, side gutters of 16px, 24px from `sm`, 40px from `lg`. Every section aligns to it.
 
-The home page is a full-width hero photograph (4:3 on mobile, 16:9 at `sm`, a 26–30rem band from `md`) with a centred black caption bar holding the page's h1, followed by a "Products" section. Product grids are 2 columns on mobile, 3 at `md`, 4 at `xl`, with 16–32px column gaps and a 48px row gap. The grid is used at every catalogue size, even for a single product. Categories are a grid of bordered boxes (1, 2 or 3 columns).
+The home page is a full-width hero slider of photographs (4:3 on mobile, 16:9 at `sm`, a 26–30rem band from `md`) with a centred black caption bar holding the page's h1, followed by a "Products" section. Product grids are 2 columns on mobile, 3 at `md`, 4 at `xl`, with 16–32px column gaps and a 48px row gap. The grid is used at every catalogue size, even for a single product. Categories are a grid of bordered boxes (1, 2 or 3 columns).
 
 Vertical rhythm is relaxed: about 64px between the hero and the products, 96px before the footer. The header is a sticky bar, 64px on mobile and 80px from `md`, that is transparent at rest and gains a hairline and an 85% backdrop blur once the page scrolls.
 
@@ -254,7 +254,7 @@ Squared, solid and quiet; they never shout louder than the headline.
 A left sidebar on `/products` (14rem at `md`, 16rem at `lg`, sticky under the header): sections with 14px semibold labels for Category (checkboxes with ink accent and counts), Max price (a range slider with ink accent, from 0 to the most expensive product rounded up), Size and Colour (toggle chips; colour chips carry a small swatch), and a full-width ghost "Reset filters" button. Size and Colour only appear when products have them. Below `md` the sidebar folds behind a "Filters" button next to the sort select. Within a section any selected option matches; across sections all must match.
 
 ### Navigation
-- **Header:** sticky bar (64px, 80px from `md`); the green two-peak brand mark (same shape as the favicon) beside the wordmark in Bricolage 800 at 18–20px on the left; on the right, the links Home / Products / Categories / Search in 15px medium ink-2 that turn ink on hover, with a 1px ink underline that grows from the left for the current page; then a "Cart" button with a cart icon and the count badge. Below `sm` the badge sits on the icon's corner.
+- **Header:** sticky bar (64px, 80px from `md`); the green two-peak brand mark (same shape as the favicon) beside the wordmark in Bricolage 800 at 18–20px on the left; on the right, the links Home / Products / Categories / Search in 15px medium ink-2 that turn ink on hover, with a 1px ink underline that grows from the left over 500ms on the expo-out curve on hover and keyboard focus, and stays drawn for the current page; then a "Cart" button with a cart icon and the count badge. Below `sm` the badge sits on the icon's corner.
 - **Mobile:** links move into a left slide-over sheet listing destinations in title-size Bricolage; search becomes an icon.
 - **Footer:** one hairline-topped row of 14px ink-2 small print: the copyright on the left, the demo-store note on the right (stacked and centred on mobile).
 
@@ -262,7 +262,7 @@ A left sidebar on `/products` (14rem at `md`, 16rem at `lg`, sticky under the he
 A native `<dialog>` slide-over, 28rem wide, that enters from the right over the base duration on the expo-out curve, with the only lift shadow in page chrome. Adding a product opens it; the new line flashes chartreuse and fades back to paper over 1.6s, while the header count bumps to 130% scale. Escape, backdrop click and route changes close it.
 
 ### Home Hero
-One large photograph with a centred black caption bar (ink fill, paper text, title size) holding the page's h1. No carousel, no overlay gradients.
+A row of photographs that scroll-snap horizontally (swipe, trackpad, or the square paper prev/next buttons at either edge), with a centred black caption bar (ink fill, paper text, title size) holding the page's h1 fixed on top. Short ink bars under the image show the current slide (ink for the current one, line-strong for the rest). No autoplay, no overlay gradients; under reduced motion slides jump instead of gliding.
 
 ## Do's and Don'ts
 
@@ -279,5 +279,5 @@ One large photograph with a centred black caption bar (ink fill, paper text, tit
 - **Don't** use chartreuse for text, borders or tints on paper, and don't put small grey text on it.
 - **Don't** round corners beyond 2px on controls and plates (4px is toasts only; full rounding is the count badge and status dot).
 - **Don't** set labels in uppercase or with positive letter-spacing, and don't add small labels above headings.
-- **Don't** build a carousel hero or add shadows to cards; keep the layouts plain.
+- **Don't** autoplay the hero slider or add shadows to cards; keep the layouts plain.
 - **Don't** set grid product names in the display face; they are Schibsted 16px semibold.

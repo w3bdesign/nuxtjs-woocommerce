@@ -1,0 +1,81 @@
+<script setup lang="ts">
+const cart = useCartStore();
+const { count } = storeToRefs(cart);
+const drawerOpen = useCartDrawer();
+const menuOpen = useMenu();
+
+// Header gains a backdrop only after the page has scrolled under it.
+const scrolled = ref(false);
+const onScroll = () => (scrolled.value = window.scrollY > 8);
+onMounted(() => {
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+});
+onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
+
+// Bump the count badge whenever the quantity rises (animate-bump is a v4 theme token).
+const bump = ref(false);
+watch(count, (next, prev) => {
+  if (next > prev) bump.value = true;
+});
+</script>
+
+<template>
+  <header
+    class="sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300"
+    :class="scrolled ? 'border-line bg-paper/85 backdrop-blur-md' : 'border-transparent bg-paper'"
+  >
+    <div class="shell flex h-16 items-center gap-6">
+      <button
+        type="button"
+        class="-ml-2 grid size-10 place-items-center md:hidden"
+        aria-label="Open menu"
+        :aria-expanded="menuOpen"
+        @click="menuOpen = true"
+      >
+        <Icon name="lucide:menu" class="size-5" />
+      </button>
+
+      <NuxtLink to="/" class="font-display text-lg font-extrabold tracking-[-0.03em] whitespace-nowrap [font-variation-settings:'wdth'_80]">
+        Nuxt WooCommerce
+      </NuxtLink>
+
+      <nav aria-label="Primary" class="ml-6 hidden md:block">
+        <ul class="flex items-center gap-7 text-sm">
+          <li v-for="link in NAV_LINKS" :key="link.to">
+            <NuxtLink
+              :to="link.to"
+              class="relative py-2 text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 aria-[current=page]:after:scale-x-100"
+            >
+              {{ link.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-1">
+        <NuxtLink to="/search" class="grid size-10 place-items-center text-ink-2 hover:text-ink md:hidden" aria-label="Search">
+          <Icon name="lucide:search" class="size-5" />
+        </NuxtLink>
+        <button
+          type="button"
+          class="-mr-2 flex h-10 items-center gap-2 rounded-xs px-2 text-sm font-medium"
+          :aria-label="`Open bag, ${count} ${count === 1 ? 'item' : 'items'}`"
+          @click="drawerOpen = true"
+        >
+          <span class="hidden sm:inline">Bag</span>
+          <ClientOnly>
+            <span
+              class="price grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-semibold"
+              :class="[count > 0 ? 'bg-accent text-accent-ink' : 'bg-paper-2 text-ink-2', bump && 'animate-bump']"
+              @animationend="bump = false"
+            >{{ count }}</span>
+            <template #fallback>
+              <span class="grid h-6 min-w-6 place-items-center rounded-full bg-paper-2 px-1.5 text-xs text-ink-2">0</span>
+            </template>
+          </ClientOnly>
+        </button>
+      </div>
+    </div>
+  </header>
+</template>

@@ -24,7 +24,7 @@
     "nuxt": "^4.7.1",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
@@ -45,8 +45,8 @@
     "vue": "^3.5.47",
     "yup": "^1.7.1"
   },
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@11.29.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   }
 }

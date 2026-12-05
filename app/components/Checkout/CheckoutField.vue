@@ -1,11 +1,12 @@
 <script setup lang="ts">
 const model = defineModel<string>({ default: "" });
 
-const { label, error, type = "text", autocomplete, as = "input", optional = false, full = false } = defineProps<{
+const { label, error, type = "text", autofill, as = "input", optional = false, full = false } = defineProps<{
   label: string;
   error?: string;
   type?: string;
-  autocomplete?: string;
+  /** HTML autofill token, forwarded to the control's `autocomplete` attribute. */
+  autofill?: string;
   as?: "input" | "select";
   optional?: boolean;
   /** Span both columns of the form grid. */
@@ -31,7 +32,7 @@ const control =
       :id
       v-model="model"
       v-bind="$attrs"
-      :autocomplete
+      :autocomplete="autofill"
       :aria-invalid="!!error"
       :aria-describedby="error ? errorId : undefined"
       :class="[control, error ? 'border-danger focus:border-danger' : 'border-line-strong focus:border-ink']"
@@ -44,7 +45,7 @@ const control =
       v-model="model"
       v-bind="$attrs"
       :type
-      :autocomplete
+      :autocomplete="autofill"
       :aria-invalid="!!error"
       :aria-describedby="error ? errorId : undefined"
       :class="[control, error ? 'border-danger focus:border-danger' : 'border-line-strong focus:border-ink']"

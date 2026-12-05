@@ -12,6 +12,39 @@ export const PRODUCTS_QUERY = gql`
   ${PRODUCT_CARD_FIELDS}
 `;
 
+/**
+ * The product list plus the fields the /products filters use. `allPaColors` and
+ * `allPaSizes` exist only when the store has `pa_color` / `pa_size` attributes.
+ */
+export const FILTERABLE_PRODUCTS_QUERY = gql`
+  query FilterableProducts($first: Int = 100) {
+    products(first: $first) {
+      nodes {
+        ...ProductCardFields
+        productCategories {
+          nodes {
+            name
+            slug
+          }
+        }
+        allPaColors {
+          nodes {
+            name
+            slug
+          }
+        }
+        allPaSizes {
+          nodes {
+            name
+            slug
+          }
+        }
+      }
+    }
+  }
+  ${PRODUCT_CARD_FIELDS}
+`;
+
 export const CATEGORIES_QUERY = gql`
   query Categories {
     productCategories(first: 50, where: { hideEmpty: true }) {

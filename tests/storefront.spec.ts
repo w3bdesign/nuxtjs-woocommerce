@@ -59,6 +59,30 @@ test("cart quantity can be changed and the item removed", async ({ page }) => {
   await expect(cart.getByText("Your cart is empty.")).toBeVisible();
 });
 
+test("product filters narrow the list and reset", async ({ page }) => {
+  await page.goto("/products");
+  const heading = page.getByRole("heading", { level: 1 });
+  const articles = page.getByRole("main").getByRole("article");
+  await expect(articles.first()).toBeVisible();
+  const total = await articles.count();
+  await expect(heading).toContainText(`(${total})`);
+
+  // The filters sit behind a toggle on narrow screens.
+  const toggle = page.getByRole("button", { name: /^Filters/ });
+  if (await toggle.isVisible()) await toggle.click();
+  const filters = page.getByRole("complementary", { name: "Filters" });
+
+  await filters.getByRole("slider", { name: "Max price" }).fill("0");
+  await expect(page.getByText("No products match these filters.")).toBeVisible();
+  await expect(heading).toContainText("(0)");
+
+  await filters.getByRole("button", { name: "Reset filters" }).click();
+  await expect(articles).toHaveCount(total);
+
+  await filters.getByRole("checkbox").first().check();
+  await expect(articles.first()).toBeVisible();
+});
+
 test("checkout validates required fields without placing an order", async ({ page }) => {
   await openFirstProduct(page);
   await addCurrentProductToCart(page);

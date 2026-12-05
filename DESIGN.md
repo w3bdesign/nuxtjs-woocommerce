@@ -250,6 +250,9 @@ Squared, solid and quiet; they never shout louder than the headline.
 - **Error:** border and message turn brick; the message carries an inline alert icon and is wired with `aria-describedby`.
 - **Quantity stepper:** a bordered group of minus, tabular number and plus; 56px beside the large Add to cart button, 36px inside cart lines.
 
+### Product Filters
+A left sidebar on `/products` (14rem at `md`, 16rem at `lg`, sticky under the header): sections with 14px semibold labels for Category (checkboxes with ink accent and counts), Max price (a range slider with ink accent, from 0 to the most expensive product rounded up), Size and Colour (toggle chips; colour chips carry a small swatch), and a full-width ghost "Reset filters" button. Size and Colour only appear when products have them. Below `md` the sidebar folds behind a "Filters" button next to the sort select. Within a section any selected option matches; across sections all must match.
+
 ### Navigation
 - **Header:** sticky bar (64px, 80px from `md`); the green two-peak brand mark (same shape as the favicon) beside the wordmark in Bricolage 800 at 18–20px on the left; on the right, the links Home / Products / Categories / Search in 15px medium ink-2 that turn ink on hover, with a 1px ink underline that grows from the left for the current page; then a "Cart" button with a cart icon and the count badge. Below `sm` the badge sits on the icon's corner.
 - **Mobile:** links move into a left slide-over sheet listing destinations in title-size Bricolage; search becomes an icon.

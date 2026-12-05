@@ -37,6 +37,7 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - Pinia setup store with `pinia-plugin-persistedstate`, so the cart survives reloads
 - Simple and variable products, stock status, and sale prices
 - Slide-over cart built on the native `<dialog>` element
+- Product filters on `/products`: category, max price, size and colour, plus sorting
 - Cash-on-delivery checkout with vee-validate and Yup
 - Algolia search via `@nuxtjs/algolia`
 - ESLint (`@nuxt/eslint`), Playwright end-to-end tests, and a GitHub Actions pull-request gate (lint, typecheck, build, e2e)
@@ -49,6 +50,8 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - [wp-graphql](https://wordpress.org/plugins/wp-graphql) Exposes GraphQL for WordPress.
 - [wp-graphql-woocommerce](https://github.com/wp-graphql/wp-graphql-woocommerce) Adds WooCommerce functionality to a WPGraphQL schema. Currently only confirmed to be working with version 0.62 of this plugin.
 - [wp-algolia-woo-indexer](https://github.com/w3bdesign/wp-algolia-woo-indexer) WordPress plugin coded by me. Sends WooCommerce products to Algolia. Required for search to work.
+
+The product filters read the WooCommerce attributes `pa_size` and `pa_color` (Products → Attributes, with slugs `size` and `color`). Create both attributes, even if no product uses them yet: without them WPGraphQL has no `allPaSizes` / `allPaColors` fields and the `/products` query fails.
 
 Optional plugin:
 

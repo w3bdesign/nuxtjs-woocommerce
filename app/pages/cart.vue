@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useSeoMeta({ title: "Bag", robots: "noindex" });
+useSeoMeta({ title: "Cart", robots: "noindex" });
 
 const { items, count, isEmpty, status } = storeToRefs(useCartStore());
 </script>
@@ -7,7 +7,7 @@ const { items, count, isEmpty, status } = storeToRefs(useCartStore());
 <template>
   <div class="shell pt-10 lg:pt-16">
     <div class="flex items-end justify-between gap-4 border-b border-ink pb-5">
-      <h1 class="text-display font-extrabold">Bag</h1>
+      <h1 class="text-display font-extrabold">Cart</h1>
       <ClientOnly>
         <p class="price text-sm text-ink-2">{{ count }} {{ count === 1 ? "item" : "items" }}</p>
       </ClientOnly>
@@ -15,7 +15,7 @@ const { items, count, isEmpty, status } = storeToRefs(useCartStore());
 
     <ClientOnly>
       <div v-if="isEmpty" class="py-20">
-        <p class="font-display text-headline font-extrabold">Your bag is empty.</p>
+        <p class="font-display text-headline font-extrabold">Your cart is empty.</p>
         <p class="mt-3 text-ink-2">
           {{ status === "loading" ? "Checking for items saved on this device…" : "Add something you like and it will wait for you here." }}
         </p>

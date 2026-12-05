@@ -46,12 +46,12 @@ const showDetails = computed(
 
 const category = computed(() => product.productCategories?.nodes.find((c) => c.slug !== "uncategorized"));
 
-async function addToBag() {
+async function addToCart() {
   try {
     await cart.addToCart(product.databaseId, quantity.value, selected.value?.databaseId);
     drawerOpen.value = true;
   } catch (e) {
-    toast.show(e instanceof Error ? e.message.replace(/^GraphQL error:\s*/i, "") : "Could not add to bag.", "error");
+    toast.show(e instanceof Error ? e.message.replace(/^GraphQL error:\s*/i, "") : "Could not add to cart.", "error");
   }
 }
 </script>
@@ -111,8 +111,8 @@ async function addToBag() {
 
         <div class="flex gap-3">
           <BaseQuantityStepper v-model="quantity" :max="stockQuantity" :disabled="soldOut" />
-          <BaseButton size="lg" block :loading="cart.adding" :disabled="soldOut" @click="addToBag">
-            {{ soldOut ? "Sold out" : "Add to bag" }}
+          <BaseButton size="lg" block :loading="cart.adding" :disabled="soldOut" @click="addToCart">
+            {{ soldOut ? "Sold out" : "Add to cart" }}
           </BaseButton>
         </div>
       </div>

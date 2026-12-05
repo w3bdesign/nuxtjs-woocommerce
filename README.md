@@ -10,7 +10,7 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 ![Home page on desktop: large headline, chartreuse featured-product plate, photo band and category index](docs/screenshots/home-desktop.png)
 
 <p>
-  <img src="docs/screenshots/product-desktop.png" alt="Product page on desktop with price, stock status, quantity stepper and Add to bag button" width="72%" />
+  <img src="docs/screenshots/product-desktop.png" alt="Product page on desktop with price, stock status, quantity stepper and Add to cart button" width="72%" />
   <img src="docs/screenshots/home-mobile.png" alt="Home page on a phone" width="25%" />
 </p>
 
@@ -34,9 +34,9 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - Editorial design with light and dark mode, self-hosted fonts via `@nuxt/fonts`, and icons via `@nuxt/icon` (Lucide)
 - Nuxt Apollo with a single client and one WooCommerce session cookie; cart mutations return the updated cart directly
 - Same-origin GraphQL proxy (`server/api/graphql.post.ts`), so the store works without CORS headers on the WordPress side
-- Pinia setup store with `pinia-plugin-persistedstate`, so the bag survives reloads
+- Pinia setup store with `pinia-plugin-persistedstate`, so the cart survives reloads
 - Simple and variable products, stock status, and sale prices
-- Slide-over bag built on the native `<dialog>` element
+- Slide-over cart built on the native `<dialog>` element
 - Cash-on-delivery checkout with vee-validate and Yup
 - Algolia search via `@nuxtjs/algolia`
 - ESLint (`@nuxt/eslint`), Playwright end-to-end tests, and a GitHub Actions pull-request gate (lint, typecheck, build, e2e)

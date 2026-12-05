@@ -8,5 +8,3 @@ export const NAV_LINKS: readonly NavLink[] = [
   { to: "/categories", label: "Categories" },
   { to: "/search", label: "Search" },
 ] as const;
-
-export const SOURCE_URL = "https://github.com/w3bdesign/nuxtjs-woocommerce";

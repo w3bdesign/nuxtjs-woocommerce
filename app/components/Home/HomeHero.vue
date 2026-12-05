@@ -17,7 +17,7 @@ async function addFeatured() {
     await cart.addToCart(featured.databaseId, 1);
     drawerOpen.value = true;
   } catch {
-    toast.show("Could not add to bag. Try again.", "error");
+    toast.show("Could not add to cart. Try again.", "error");
   }
 }
 </script>
@@ -30,7 +30,7 @@ async function addFeatured() {
       </h1>
       <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
         <p class="max-w-md text-ink-2">
-          Browse, add to your bag and check out. Every page here is served by Nuxt from a live WooCommerce store.
+          Browse, add to your cart and check out. Every page here is served by Nuxt from a live WooCommerce store.
         </p>
         <NuxtLink to="/products" class="group inline-flex items-center gap-2 font-medium">
           Shop everything
@@ -67,7 +67,7 @@ async function addFeatured() {
           />
         </div>
       </NuxtLink>
-      <BaseButton v-if="isSimple" class="mt-4" block :loading="cart.adding" @click="addFeatured">Add to bag</BaseButton>
+      <BaseButton v-if="isSimple" class="mt-4" block :loading="cart.adding" @click="addFeatured">Add to cart</BaseButton>
       <BaseButton v-else class="mt-4" block :to="`/product/${featured.slug}`">Choose options</BaseButton>
     </aside>
   </section>

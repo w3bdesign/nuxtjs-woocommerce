@@ -107,12 +107,12 @@ components:
   chip-option-selected:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-  bag-count:
+  cart-count:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.accent-ink}"
     rounded: "{rounded.full}"
     height: "24px"
-  bag-count-empty:
+  cart-count-empty:
     backgroundColor: "{colors.paper-2}"
     textColor: "{colors.ink-2}"
   sale-tag:
@@ -140,9 +140,9 @@ components:
 
 **Creative North Star: "The Lookbook Index"**
 
-The storefront is set like the index pages of a printed catalogue: very large, tightly tracked display type, generous image plates, and products laid out as entries with the name on the left, the price on the right and a hairline between them. Cool paper and near-black ink do almost all the work. One acid chartreuse is held back for the few places that should feel like a highlighter stroke: the featured plate, the bag count, the sale tag, the line just added to the bag, and the order-confirmed page.
+The storefront is set like the index pages of a printed catalogue: very large, tightly tracked display type, generous image plates, and products laid out as entries with the name on the left, the price on the right and a hairline between them. Cool paper and near-black ink do almost all the work. One acid chartreuse is held back for the few places that should feel like a highlighter stroke: the featured plate, the cart count, the sale tag, the line just added to the cart, and the order-confirmed page.
 
-Density is low and confident. Sections are separated by space and by a single ink rule under a heading, not by boxes. Depth is almost absent: surfaces are flat, corners are barely softened (2px), and the only lifted object is the slide-over bag drawer (and the toast that shares its layer). Motion is short and decisive: one expo-out curve, a 320ms base duration, a product image that morphs from grid plate to product page through View Transitions, and everything collapses to instant under reduced motion.
+Density is low and confident. Sections are separated by space and by a single ink rule under a heading, not by boxes. Depth is almost absent: surfaces are flat, corners are barely softened (2px), and the only lifted object is the slide-over cart drawer (and the toast that shares its layer). Motion is short and decisive: one expo-out curve, a 320ms base duration, a product image that morphs from grid plate to product page through View Transitions, and everything collapses to instant under reduced motion.
 
 The brand layer is deliberately thin. Every colour, face, size and curve lives in one `@theme` block in `app/assets/css/main.css`, so a fork re-skins the store by editing tokens, not components.
 
@@ -159,12 +159,12 @@ The brand layer is deliberately thin. Every colour, face, size and curve lives i
 A near-monochrome cool paper-and-ink palette with a single acid chartreuse that appears as a solid field, never as a tint or a text colour on paper.
 
 ### Primary
-- **Acid Chartreuse** (accent): The one committed accent. Fills the featured-product plate on the home page, the bag count when the bag has items, sale percentage tags, the flash on a newly added bag line, the order-success panel, and text selection. It is a background only.
+- **Acid Chartreuse** (accent): The one committed accent. Fills the featured-product plate on the home page, the cart count when the cart has items, sale percentage tags, the flash on a newly added cart line, the order-success panel, and text selection. It is a background only.
 - **Chartreuse Ink** (accent-ink): Deep olive text set on chartreuse. Every chartreuse field uses this for its text, never ink-2 or white.
 
 ### Neutral
 - **Cool Paper** (paper): The page ground, the drawer surface, and the fill of inputs.
-- **Paper Shade** (paper-2): Quiet secondary surface: empty image plates, the category panel on home, the empty bag count.
+- **Paper Shade** (paper-2): Quiet secondary surface: empty image plates, the category panel on home, the empty cart count.
 - **Index Ink** (ink): All primary text, primary buttons, selected option chips, the focus outline and the heading rules.
 - **Pencil Grey** (ink-2): Secondary copy, nav links at rest, captions, breadcrumbs, counts and helper text.
 - **Hairline** (line): 1px structural dividers: between catalogue entries, under the scrolled header, around the footer.
@@ -179,7 +179,7 @@ In dark mode (`prefers-color-scheme: dark`) paper, ink, lines, status colours an
 ### Named Rules
 **The Highlighter Rule.** Chartreuse is a field, not a font colour. It fills a whole surface (plate, badge, tag, panel, selection) and its text is always accent-ink. It never sits under small grey text and never tints a border.
 
-**The Five Fields Rule.** Chartreuse belongs to the featured plate, the bag count, the sale tag, the just-added flash and the success state. A new surface earns it only by being the single most important commercial moment on its screen.
+**The Five Fields Rule.** Chartreuse belongs to the featured plate, the cart count, the sale tag, the just-added flash and the success state. A new surface earns it only by being the single most important commercial moment on its screen.
 
 ## Typography
 
@@ -189,7 +189,7 @@ In dark mode (`prefers-color-scheme: dark`) paper, ink, lines, status colours an
 **Character:** A loud, slightly quirky grotesque, narrowed and packed tight, set against a sober newspaper sans. The display face does the selling; the body face does the operating.
 
 ### Hierarchy
-- **Display** (800, fluid 44px to 96px, line-height 0.92, -0.04em): One per page: the home headline, the Shop / Bag / Checkout / Categories page titles, the success message. Kept to about 12ch on home.
+- **Display** (800, fluid 44px to 96px, line-height 0.92, -0.04em): One per page: the home headline, the Shop / Cart / Checkout / Categories page titles, the success message. Kept to about 12ch on home.
 - **Headline** (800, fluid 32px to 56px, line-height 1, -0.035em): Product names on the detail page and large catalogue entries, section heads ("More from the shop"), empty-state statements, category names, the footer wordmark, the search input.
 - **Title** (700–800, fluid 22px to 30px, line-height 1.1, -0.02em): Card-level heads: the featured product name, checkout fieldset legends, the order summary head, large prices and the cart total.
 - **Body** (400, 16px, line-height 1.5): Paragraph copy; long WooCommerce descriptions are capped at 65ch with line-height 1.65 in ink-2.
@@ -218,7 +218,7 @@ Card internals are built with container queries: a grid entry stacks name over p
 The system is flat. Hierarchy comes from scale, ink rules and the paper / paper-2 tonal step, not from shadows. Exactly one shadow token exists, and it marks things that float above the page in the top layer.
 
 ### Shadow Vocabulary
-- **Lift** (`box-shadow: 0 24px 48px -12px oklch(0.19 0.02 265 / 0.22), 0 2px 6px oklch(0.19 0.02 265 / 0.08)`; dark: `0 24px 48px -12px oklch(0 0 0 / 0.6)`): The slide-over sheet (bag drawer and mobile menu) and toasts. Nothing in page flow.
+- **Lift** (`box-shadow: 0 24px 48px -12px oklch(0.19 0.02 265 / 0.22), 0 2px 6px oklch(0.19 0.02 265 / 0.08)`; dark: `0 24px 48px -12px oklch(0 0 0 / 0.6)`): The slide-over sheet (cart drawer and mobile menu) and toasts. Nothing in page flow.
 
 The drawer's backdrop is ink at 35% opacity, fading over the base duration.
 
@@ -227,14 +227,14 @@ The drawer's backdrop is ink at 35% opacity, fading over the base duration.
 
 ## Shapes
 
-Corners are barely softened: 2px on almost everything (buttons, inputs, steppers, chips, image plates, the featured plate, the category panel, sale tags, focus outlines). 4px appears only on toasts. Full rounding is reserved for the bag-count badge and the stock dot. Product imagery is cropped to 4:5 portrait plates; the panorama is 16:9 on mobile and a fixed 26–30rem band on desktop. Borders are always 1px. Lists are squared off: long-form lists use square bullets.
+Corners are barely softened: 2px on almost everything (buttons, inputs, steppers, chips, image plates, the featured plate, the category panel, sale tags, focus outlines). 4px appears only on toasts. Full rounding is reserved for the cart-count badge and the stock dot. Product imagery is cropped to 4:5 portrait plates; the panorama is 16:9 on mobile and a fixed 26–30rem band on desktop. Borders are always 1px. Lists are squared off: long-form lists use square bullets.
 
 ## Components
 
 ### Buttons
 Squared, solid and quiet; they never shout louder than the headline.
 - **Shape:** near-square corners (2px), medium-weight label at 14px, no uppercase.
-- **Primary:** ink fill, paper text, 44px tall with 20px side padding; a 56px / 28px large size for Add to bag, Checkout and Place order.
+- **Primary:** ink fill, paper text, 44px tall with 20px side padding; a 56px / 28px large size for Add to cart, Checkout and Place order.
 - **Hover / Focus:** the fill eases to 85% ink over 200ms; a 1px press-down on active; the global 2px ink focus outline at 3px offset. Loading swaps the label for an inline spinner while keeping the width.
 - **Ghost:** transparent with a strong-hairline border; on hover the border goes full ink over a 4% ink wash. Used for secondary routes out of empty states.
 - **Accent:** chartreuse fill with accent-ink text and an 8%-darker hover. Defined in the button API but not used on any shipped surface; the featured plate uses a primary button on chartreuse instead.
@@ -254,24 +254,24 @@ Squared, solid and quiet; they never shout louder than the headline.
 - **Style:** 48px tall, paper fill, strong-hairline 1px border, 2px corners, 14px side padding, label above in 14px medium with an "Optional" note in ink-2.
 - **Focus:** the border turns full ink; no glow.
 - **Error:** border and message turn brick; the message carries an inline alert icon and is wired with `aria-describedby`.
-- **Quantity stepper:** a bordered group of minus, tabular number and plus; 56px beside the large Add to bag button, 36px inside bag lines.
+- **Quantity stepper:** a bordered group of minus, tabular number and plus; 56px beside the large Add to cart button, 36px inside cart lines.
 
 ### Navigation
-- **Header:** 64px sticky bar; wordmark in Bricolage 800 at 18px with `wdth` 80; primary links in 14px ink-2 that turn ink on hover, with a 1px ink underline that grows from the left for the current page; a "Bag" button with the count badge on the right.
+- **Header:** 64px sticky bar; the green two-peak brand mark (same shape as the favicon) beside the wordmark in Bricolage 800 at 18px with `wdth` 80; primary links in 14px ink-2 that turn ink on hover, with a 1px ink underline that grows from the left for the current page; a "Cart" button with a cart icon and the count badge on the right.
 - **Mobile:** links move into a left slide-over sheet listing destinations in title-size Bricolage; search becomes an icon.
 - **Footer:** hairline-topped, a headline-size wordmark, two short link columns with 12px ink-2 labels, and a hairline-separated small print row.
 
-### Bag Drawer (signature)
+### Cart Drawer (signature)
 A native `<dialog>` slide-over, 28rem wide, that enters from the right over the base duration on the expo-out curve, with the only lift shadow in page chrome. Adding a product opens it; the new line flashes chartreuse and fades back to paper over 1.6s, while the header count bumps to 130% scale. Escape, backdrop click and route changes close it.
 
 ### Featured Plate (signature)
-A chartreuse field holding a 4:5 product image on paper, the product name in title size, the price and a full-width primary button, so the first viewport can add to bag directly. Its sale tag inverts to ink with chartreuse numerals.
+A chartreuse field holding a 4:5 product image on paper, the product name in title size, the price and a full-width primary button, so the first viewport can add to cart directly. Its sale tag inverts to ink with chartreuse numerals.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** read every colour, face, size, radius and duration from the `@theme` tokens in `app/assets/css/main.css`; a re-skin should never require editing a component.
-- **Do** set chartreuse as a solid field with accent-ink text, and keep it to the featured plate, bag count, sale tag, just-added flash and success state.
+- **Do** set chartreuse as a solid field with accent-ink text, and keep it to the featured plate, cart count, sale tag, just-added flash and success state.
 - **Do** lay product information out as a catalogue entry: name left, tabular price right, a 1px hairline between plate and caption.
 - **Do** mark page and section headings with a full-ink rule beneath them, and structure everything else with 12%-ink hairlines.
 - **Do** use the 320ms expo-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`) for movement, and keep reduced-motion collapsing all animation to instant.

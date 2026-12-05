@@ -15,7 +15,8 @@ useSeoMeta({ title: "Search", description: "Search the store." });
 const route = useRoute();
 const router = useRouter();
 const { indexName } = useRuntimeConfig().public;
-const { result, search } = useAlgoliaSearch(indexName || "dfweb");
+const { search } = useAlgoliaSearch(indexName || "dfweb");
+const result = shallowRef<Awaited<ReturnType<typeof search>> | null>(null);
 
 const query = ref(typeof route.query.q === "string" ? route.query.q : "");
 const loading = ref(false);
@@ -41,11 +42,24 @@ const products = computed<ProductSummary[]>(() =>
   })),
 );
 
+/** Algolia answers an empty query with every product, so an empty box shows nothing instead. */
+function clearResults() {
+  result.value = null;
+  loading.value = false;
+  failed.value = false;
+}
+
 async function run(q: string) {
+  if (!q.trim()) {
+    clearResults();
+    return;
+  }
   loading.value = true;
   failed.value = false;
   try {
-    await search({ query: q, requestOptions: { hitsPerPage: 24 } });
+    const response = await search({ query: q, requestOptions: { hitsPerPage: 24 } });
+    // Ignore responses for a query the box no longer holds (cleared, or typed past).
+    if (q === query.value) result.value = response;
   } catch {
     failed.value = true;
   } finally {
@@ -56,8 +70,13 @@ async function run(q: string) {
 let timer: ReturnType<typeof setTimeout> | undefined;
 watch(query, (q) => {
   clearTimeout(timer);
+  if (!q.trim()) {
+    clearResults();
+    void router.replace({ query: {} });
+    return;
+  }
   timer = setTimeout(() => {
-    void router.replace({ query: q ? { q } : {} });
+    void router.replace({ query: { q } });
     void run(q);
   }, 200);
 });
@@ -93,20 +112,23 @@ onMounted(() => input.value?.focus());
     </form>
 
     <p class="price mt-4 mb-10 text-sm text-ink-2" aria-live="polite">
-      <template v-if="failed">Search is unavailable right now. Try again in a moment.</template>
+      <template v-if="!query.trim()">Start typing to search the store.</template>
+      <template v-else-if="failed">Search is unavailable right now. Try again in a moment.</template>
       <template v-else-if="loading && !result">Searching…</template>
       <template v-else-if="result">
-        {{ result.nbHits }} {{ result.nbHits === 1 ? "result" : "results" }}<template v-if="query"> for “{{ query }}”</template>
+        {{ result.nbHits }} {{ result.nbHits === 1 ? "result" : "results" }} for “{{ query }}”
       </template>
     </p>
 
     <ClientOnly>
-      <ProductGrid v-if="products.length || !query" :products :pending="loading && !result" />
-      <div v-else-if="!loading && !failed" class="py-10">
-        <p class="font-display text-title font-bold">No matches for “{{ query }}”.</p>
-        <p class="mt-2 text-sm text-ink-2">Check the spelling, or try a broader word.</p>
-        <BaseButton to="/products" variant="ghost" class="mt-6">See all products</BaseButton>
-      </div>
+      <template v-if="query.trim()">
+        <ProductGrid v-if="products.length || (loading && !result)" :products :pending="loading && !result" />
+        <div v-else-if="result && !loading && !failed" class="py-10">
+          <p class="font-display text-title font-bold">No matches for “{{ query }}”.</p>
+          <p class="mt-2 text-sm text-ink-2">Check the spelling, or try a broader word.</p>
+          <BaseButton to="/products" variant="ghost" class="mt-6">See all products</BaseButton>
+        </div>
+      </template>
     </ClientOnly>
   </div>
 </template>

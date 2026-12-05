@@ -16,11 +16,11 @@ async function openFirstProduct(page: Page) {
   return name;
 }
 
-async function addCurrentProductToBag(page: Page) {
-  await page.getByRole("button", { name: "Add to bag" }).click();
-  const bag = page.getByRole("dialog", { name: "Shopping bag" });
-  await expect(bag).toBeVisible();
-  return bag;
+async function addCurrentProductToCart(page: Page) {
+  await page.getByRole("button", { name: "Add to cart" }).click();
+  const cart = page.getByRole("dialog", { name: "Shopping cart" });
+  await expect(cart).toBeVisible();
+  return cart;
 }
 
 test("home renders hero, featured product and category index", async ({ page }) => {
@@ -41,28 +41,28 @@ test("prices are parsed from WooCommerce's localised strings", async ({ page }) 
   expect(digits).toBeLessThan(50_000);
 });
 
-test("product page loads by slug and adds to the bag", async ({ page }) => {
+test("product page loads by slug and adds to the cart", async ({ page }) => {
   const name = await openFirstProduct(page);
-  const bag = await addCurrentProductToBag(page);
-  await expect(bag.getByRole("listitem").filter({ hasText: name })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Open bag, 1 item/ })).toBeAttached();
+  const cart = await addCurrentProductToCart(page);
+  await expect(cart.getByRole("listitem").filter({ hasText: name })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Open cart, 1 item/ })).toBeAttached();
 });
 
-test("bag quantity can be changed and the item removed", async ({ page }) => {
+test("cart quantity can be changed and the item removed", async ({ page }) => {
   const name = await openFirstProduct(page);
-  const bag = await addCurrentProductToBag(page);
+  const cart = await addCurrentProductToCart(page);
 
-  await bag.getByRole("button", { name: `Increase quantity of ${name}`.toLowerCase() }).click();
-  await expect(bag.getByRole("spinbutton", { name: `Quantity of ${name}` })).toHaveValue("2");
-  await expect(page.getByRole("button", { name: /Open bag, 2 items/ })).toBeAttached();
+  await cart.getByRole("button", { name: `Increase quantity of ${name}`.toLowerCase() }).click();
+  await expect(cart.getByRole("spinbutton", { name: `Quantity of ${name}` })).toHaveValue("2");
+  await expect(page.getByRole("button", { name: /Open cart, 2 items/ })).toBeAttached();
 
-  await bag.getByRole("button", { name: `Remove ${name}` }).click();
-  await expect(bag.getByText("Your bag is empty.")).toBeVisible();
+  await cart.getByRole("button", { name: `Remove ${name}` }).click();
+  await expect(cart.getByText("Your cart is empty.")).toBeVisible();
 });
 
 test("checkout validates required fields without placing an order", async ({ page }) => {
   await openFirstProduct(page);
-  await addCurrentProductToBag(page);
+  await addCurrentProductToCart(page);
   await page.getByRole("link", { name: "Checkout" }).click();
   await expect(page).toHaveURL(/\/checkout$/);
 
@@ -74,6 +74,17 @@ test("checkout validates required fields without placing an order", async ({ pag
   await page.getByLabel("Email").fill("not-an-email");
   await expect(page.getByText("Enter an email like name@example.com")).toBeVisible();
   await expect(page).toHaveURL(/\/checkout$/);
+});
+
+test("search shows no products until something is typed", async ({ page }) => {
+  await page.goto("/search");
+  const box = page.getByRole("searchbox", { name: "Search products" });
+  await expect(page.getByText("Start typing to search the store.")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("article")).toHaveCount(0);
+  await box.fill("test");
+  await expect(page.getByRole("main").getByRole("article").first()).toBeVisible();
+  await box.fill("");
+  await expect(page.getByRole("main").getByRole("article")).toHaveCount(0);
 });
 
 test("search finds products", async ({ page }) => {

@@ -24,10 +24,6 @@ const open = useMenu();
           </li>
         </ul>
       </nav>
-      <p class="px-4 pb-6 text-xs text-ink-2">
-        Open source on
-        <a :href="SOURCE_URL" class="underline" target="_blank" rel="noopener">GitHub</a>
-      </p>
     </template>
   </BaseSheet>
 </template>

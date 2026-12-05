@@ -11,7 +11,7 @@ const { items, isEmpty } = storeToRefs(useCartStore());
     <ClientOnly>
       <div v-if="isEmpty" class="py-20">
         <p class="font-display text-headline font-extrabold">Nothing to check out yet.</p>
-        <p class="mt-3 text-ink-2">Your bag is empty. Add a product first, then come back here.</p>
+        <p class="mt-3 text-ink-2">Your cart is empty. Add a product first, then come back here.</p>
         <BaseButton to="/products" variant="ghost" class="mt-8">Browse the shop</BaseButton>
       </div>
 

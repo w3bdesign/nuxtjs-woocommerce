@@ -19,11 +19,12 @@
     "@nuxt/eslint": "^1.17.0",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/sanitize-html": "^2.16.2",
     "eslint": "^10.16.0",
     "nuxt": "^4.7.1",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
@@ -34,17 +35,18 @@
     "@nuxtjs/algolia": "^1.11.2",
     "@nuxtjs/apollo": "5.0.0-alpha.16",
     "@pinia/nuxt": "^1.0.3",
-    "graphql": "^16.15.0",
-    "isomorphic-dompurify": "^4.10.0",
+    "graphql": "^16.14.2",
+    "htmlparser2": "^12.0.0",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
+    "sanitize-html": "^2.18.2",
     "vee-validate": "^4.15.1",
     "vite": "8.4.1",
     "vue": "^3.5.47",
     "yup": "^1.7.1"
   },
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@11.29.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   }
 }

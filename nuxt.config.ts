@@ -26,6 +26,12 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/main.css"],
 
+  nitro: {
+    // sanitize-html is CommonJS but require()s the ESM-only htmlparser2. Bundling it lets Rollup turn those
+    // require() calls into imports at build time; left external, Vercel's runtime throws ERR_REQUIRE_ESM.
+    externals: { inline: ["sanitize-html"] },
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },

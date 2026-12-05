@@ -20,7 +20,7 @@ function onScroll() {
   cancelAnimationFrame(frame);
   frame = requestAnimationFrame(() => {
     const el = track.value;
-    if (el && el.clientWidth) active.value = Math.round(el.scrollLeft / el.clientWidth);
+    if (el?.clientWidth) active.value = Math.round(el.scrollLeft / el.clientWidth);
   });
 }
 
@@ -83,9 +83,8 @@ onBeforeUnmount(() => {
 
 <template>
   <section aria-labelledby="hero-heading" class="shell pt-6 md:pt-8">
-    <div
+    <section
       class="relative overflow-hidden rounded-xs"
-      role="region"
       aria-roledescription="carousel"
       aria-label="Featured interiors"
     >
@@ -106,10 +105,9 @@ onBeforeUnmount(() => {
         @lostpointercapture="onPointerUp"
         @dragstart.prevent
       >
-        <div
+        <figure
           v-for="(slide, i) in slides"
           :key="slide.src"
-          role="group"
           aria-roledescription="slide"
           :aria-label="`${i + 1} of ${slides.length}`"
           class="w-full shrink-0 snap-start"
@@ -125,7 +123,7 @@ onBeforeUnmount(() => {
             draggable="false"
             class="aspect-[4/3] w-full object-cover sm:aspect-[16/9] md:aspect-auto md:h-[26rem] lg:h-[30rem]"
           />
-        </div>
+        </figure>
       </div>
 
       <button
@@ -150,7 +148,7 @@ onBeforeUnmount(() => {
           Good things, plainly sold.
         </h1>
       </div>
-    </div>
+    </section>
 
     <div class="mt-3 flex justify-center gap-2">
       <button

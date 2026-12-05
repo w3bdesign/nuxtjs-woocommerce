@@ -31,7 +31,7 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - Vue 3.5 with `<script setup lang="ts">`: type-based `defineProps` with reactive props destructure, `defineModel`, `useTemplateRef`, `useId`
 - Strict TypeScript, checked with `pnpm typecheck` (vue-tsc), which fails on unknown components in templates
 - Tailwind CSS v4 with a CSS-first `@theme`: re-skin the whole store from the tokens in `app/assets/css/main.css`
-- Simple, clean design with light and dark mode, self-hosted fonts via `@nuxt/fonts`, and icons via `@nuxt/icon` (Lucide)
+- Editorial design with light and dark mode, self-hosted fonts via `@nuxt/fonts`, and icons via `@nuxt/icon` (Lucide)
 - Nuxt Apollo with a single client and one WooCommerce session cookie; cart mutations return the updated cart directly
 - Same-origin GraphQL proxy (`server/api/graphql.post.ts`), so the store works without CORS headers on the WordPress side
 - Pinia setup store with `pinia-plugin-persistedstate`, so the cart survives reloads
@@ -40,7 +40,7 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - Product filters on `/products`: category, max price, size and colour, plus sorting
 - Cash-on-delivery checkout with vee-validate and Yup
 - Algolia search via `@nuxtjs/algolia`
-- ESLint (`@nuxt/eslint`), Vitest unit tests, Playwright end-to-end tests, and a GitHub Actions pull-request gate (typecheck, lint, unit tests, build, e2e)
+- ESLint (`@nuxt/eslint`), Playwright end-to-end tests, and a GitHub Actions pull-request gate (lint, typecheck, build, e2e)
 
 ## Installation
 
@@ -114,14 +114,13 @@ The current release has been tested and is confirmed working with the following 
 app/
   assets/css/main.css   Tailwind v4 @theme tokens (colours, type, motion) and base styles
   components/           Base, Layout, Cart, Product, Home and Checkout components
-  composables/          useProducts, useProduct, useCategories, useProductFilters, useCheckout, usePrice, useToast …
+  composables/          useProducts, useProduct, useCategories, useCheckout, usePrice, useToast …
   graphql/              Queries, mutations and shared fragments
   pages/                File-based routes: /, /products, /product/[slug], /categories,
                         /category/[slug], /cart, /checkout, /success, /search
   plugins/              WooCommerce session afterware and cart bootstrap
   stores/cart.ts        Pinia cart store
   types/woo.ts          WooCommerce types
-  utils/                Pure helpers: price parsing, product filters, HTML sanitizing, navigation links
 server/api/graphql.post.ts   Same-origin GraphQL proxy
 tests/                  Playwright end-to-end tests (*.spec.ts)
 tests/unit/             Vitest unit tests (*.test.ts)

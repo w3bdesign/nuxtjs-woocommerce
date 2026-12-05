@@ -36,9 +36,9 @@ CI (`.github/workflows/ci.yml`) runs typecheck, lint, build, then e2e on the bui
 **Checkout.** `CheckoutForm.vue` (vee-validate + Yup) → `useCheckout().placeOrder()`, a Cash-on-Delivery `checkout` mutation that uses billing as shipping. On success it resets the cart and navigates to `/success?order=…`.
 
 **HTML from WooCommerce.** Descriptions are HTML from the store admin:
-- For `v-html`, use `sanitizeHtml()` (`app/utils/sanitize.ts`, `isomorphic-dompurify`: DOMPurify in the browser, jsdom during SSR). Call it in the data layer (see `useProduct`), not in templates. Then the server-sanitized string is what hydrates, and jsdom and the browser never have to serialize identically.
-- For plain text (meta descriptions, comparisons), use `stripHtml()` (`app/utils/html.ts`). It walks a DOMPurify-parsed fragment, so entities come out decoded.
-- jsdom on the server means the build needs a Node server target, not an edge runtime.
+- For `v-html`, use `sanitizeHtml()` (`app/utils/sanitize.ts`, `sanitize-html` allowlist; no DOM, identical in SSR and the browser). Call it in the data layer (see `useProduct`), not in templates, so the server-sanitized string is what hydrates.
+- For plain text (meta descriptions, comparisons), use `stripHtml()` (`app/utils/html.ts`). It streams the HTML through htmlparser2 with entity decoding, skipping `<script>`/`<style>`.
+- Never add jsdom (or `isomorphic-dompurify`) to the server: its dependencies `require()` ES modules, and Vercel's runtime throws `ERR_REQUIRE_ESM`, which 500s every SSR page. `sanitize-html` is listed in `nitro.externals.inline` for the same reason (it is CommonJS and requires the ESM-only htmlparser2). To check a build, run the server with `node --no-experimental-require-module .output/server/index.mjs`.
 
 **Components and auto-imports.** Components, composables, `app/utils/*` and stores are auto-imported. Component names are prefixed by folder (`components/Base/BaseButton.vue` → `<BaseButton>`). `CheckoutField` takes the autofill token as an `autofill` prop and forwards it as `autocomplete`. Passing `autocomplete` to a custom component makes Sonar flag it.
 

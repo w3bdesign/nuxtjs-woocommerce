@@ -28,7 +28,7 @@
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
-    "@apollo/client": "3.14.1",
+    "@apollo/client": "4.3.8",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "2.2.1",

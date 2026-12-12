@@ -1,4 +1,4 @@
-import type { ApolloClient, DocumentNode, NormalizedCacheObject } from "@apollo/client/core";
+import type { DocumentNode } from "graphql";
 import type { Category, FilterableProduct, Product, ProductSummary } from "~/types/woo";
 import {
   CATEGORIES_QUERY,
@@ -18,16 +18,16 @@ function useWooQuery<TData, TResult>(
   variables: MaybeRefOrGetter<Record<string, unknown>>,
   select: (data: TData) => TResult,
 ) {
-  const nuxtApp = useNuxtApp();
+  const { $apollo } = useNuxtApp();
   return useAsyncData(
     key,
     async () => {
-      const client = nuxtApp.$apollo.defaultClient as ApolloClient<NormalizedCacheObject>;
-      const { data } = await client.query<TData>({
+      const { data } = await $apollo.query<TData>({
         query,
         variables: toValue(variables),
         fetchPolicy: "no-cache",
       });
+      if (!data) throw new Error("The store returned no catalog data.");
       return select(data);
     },
     { watch: [() => toValue(variables)] },

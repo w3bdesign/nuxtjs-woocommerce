@@ -16,7 +16,6 @@ export default defineNuxtConfig({
   modules: [
     "@pinia/nuxt",
     "pinia-plugin-persistedstate/nuxt",
-    "@nuxtjs/apollo",
     "@nuxtjs/algolia",
     "@nuxt/fonts",
     "@nuxt/icon",
@@ -82,24 +81,6 @@ export default defineNuxtConfig({
     apiKey: process.env.ALGOLIA_SEARCH_API_KEY,
     applicationId: process.env.ALGOLIA_APPLICATION_ID,
     instantSearch: true,
-  },
-
-  apollo: {
-    proxyCookies: false,
-    clients: {
-      default: {
-        // SSR talks to WooGraphQL directly; the browser goes through the
-        // same-origin proxy in server/api/graphql.post.ts (no CORS needed).
-        httpEndpoint: graphqlURL,
-        browserHttpEndpoint: "/api/graphql",
-        // WooGraphQL session: sent as `woocommerce-session: Session <token>`,
-        // stored by app/plugins/woo-session.client.ts.
-        authType: "Session",
-        authHeader: "woocommerce-session",
-        tokenStorage: "cookie",
-        tokenName: "woocommerce-session",
-      },
-    },
   },
 
   typescript: {

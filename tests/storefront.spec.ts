@@ -65,6 +65,9 @@ test("cart quantity can be changed and the item removed", async ({ page }) => {
   const name = await openFirstProduct(page);
   const cart = await addCurrentProductToCart(page);
 
+  // Verify that a fresh Apollo client can update the existing cart after reload.
+  await page.reload();
+  await page.getByRole("button", { name: /Open cart, 1 item/ }).click();
   await cart.getByRole("button", { name: `Increase quantity of ${name}`.toLowerCase() }).click();
   await expect(cart.getByRole("spinbutton", { name: `Quantity of ${name}` })).toHaveValue("2");
   await expect(page.getByRole("button", { name: /Open cart, 2 items/ })).toBeAttached();

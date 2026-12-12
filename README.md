@@ -106,7 +106,7 @@ The current release has been tested and is confirmed working with the following 
 | `pnpm lint` / `pnpm lint:fix` | ESLint (flat config via `@nuxt/eslint`) |
 | `pnpm format` | Prettier |
 | `pnpm test` / `pnpm test:watch` | Vitest unit tests for price parsing and the product filters (no network needed) |
-| `pnpm test:e2e` | Playwright tests on desktop and Pixel 7, against the live store (no orders are placed) |
+| `pnpm test:e2e` | Playwright tests on desktop and Pixel 7 using the live WooCommerce demo and a simulated Algolia search response. No orders are placed. |
 
 ## Project structure
 

@@ -25,7 +25,7 @@ An open-source, fully working Nuxt 4 + WooGraphQL storefront that uses current V
 - Simple and variable products, stock status, sale prices.
 - The cart lets shoppers add items, change quantity and remove items, and it is persisted client-side.
 - Checkout supports Cash on Delivery only.
-- The stack is fixed: Nuxt 4, Vue 3, Pinia, @nuxtjs/apollo, Tailwind CSS, Algolia InstantSearch. pnpm, Node 24.
+- The stack is fixed: Nuxt 4, Vue 3, Pinia, Apollo Client 4, Tailwind CSS, Algolia InstantSearch. pnpm, Node 26.
 - The brand layer must stay thin and easy to re-skin through tokens.
 
 ## Brand Commitments

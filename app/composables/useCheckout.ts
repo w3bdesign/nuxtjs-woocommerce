@@ -1,4 +1,3 @@
-import type { ApolloClient, NormalizedCacheObject } from "@apollo/client/core";
 import { CHECKOUT_MUTATION } from "~/graphql/mutations";
 
 export interface BillingDetails {
@@ -19,7 +18,7 @@ interface CheckoutResult {
 
 /** Places a Cash-on-Delivery order for the current WooCommerce session. */
 export function useCheckout() {
-  const nuxtApp = useNuxtApp();
+  const { $apollo } = useNuxtApp();
   const cart = useCartStore();
   const submitting = ref(false);
   const error = ref<string | null>(null);
@@ -28,8 +27,7 @@ export function useCheckout() {
     submitting.value = true;
     error.value = null;
     try {
-      const client = nuxtApp.$apollo.defaultClient as ApolloClient<NormalizedCacheObject>;
-      const { data } = await client.mutate<CheckoutResult>({
+      const { data } = await $apollo.mutate<CheckoutResult>({
         mutation: CHECKOUT_MUTATION,
         variables: {
           input: {

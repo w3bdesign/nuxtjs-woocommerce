@@ -1,4 +1,4 @@
-import type { ApolloClient, DocumentNode, NormalizedCacheObject } from "@apollo/client/core";
+import type { DocumentNode } from "graphql";
 import type { CartItem, CartTotals, WooCart } from "~/types/woo";
 import { CART_QUERY } from "~/graphql/queries";
 import {
@@ -33,8 +33,7 @@ export const useCartStore = defineStore(
     const count = computed(() => items.value.reduce((sum, item) => sum + item.quantity, 0));
     const isEmpty = computed(() => items.value.length === 0);
 
-    const nuxtApp = useNuxtApp();
-    const client = () => nuxtApp.$apollo.defaultClient as ApolloClient<NormalizedCacheObject>;
+    const { $apollo } = useNuxtApp();
 
     function apply(cart: WooCart | null | undefined) {
       if (!cart) {
@@ -62,7 +61,7 @@ export const useCartStore = defineStore(
     async function run<T>(mutation: DocumentNode, variables: Record<string, unknown>, pick: (data: T) => WooCart | null | undefined) {
       error.value = null;
       try {
-        const { data } = await client().mutate<T>({ mutation, variables, fetchPolicy: "no-cache" });
+        const { data } = await $apollo.mutate<T>({ mutation, variables, fetchPolicy: "no-cache" });
         if (data) apply(pick(data));
         return data;
       } catch (e) {
@@ -74,10 +73,11 @@ export const useCartStore = defineStore(
     async function fetchCart() {
       status.value = status.value === "ready" ? "ready" : "loading";
       try {
-        const { data } = await client().query<{ cart: WooCart | null }>({
+        const { data } = await $apollo.query<{ cart: WooCart | null }>({
           query: CART_QUERY,
           fetchPolicy: "no-cache",
         });
+        if (!data) throw new Error("The store returned no cart data.");
         apply(data.cart);
         status.value = "ready";
       } catch (e) {

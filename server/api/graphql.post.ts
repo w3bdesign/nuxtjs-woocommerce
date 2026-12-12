@@ -5,7 +5,7 @@ const SESSION_HEADER = "woocommerce-session";
  *
  * Many WordPress hosts (including the demo store) do not send CORS headers
  * for /graphql, so the browser cannot call WooGraphQL directly. The Apollo
- * client posts here instead (`browserHttpEndpoint` in nuxt.config.ts); this
+ * client posts here instead (see app/plugins/woo-session.ts); this
  * forwards the body and the WooCommerce session header upstream and relays
  * the refreshed session token back. SSR requests still go straight upstream.
  */

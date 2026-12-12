@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Headless WooCommerce storefront: Nuxt 4 (`app/` directory, SSR), Vue 3.5 `<script setup lang="ts">`, strict TypeScript, Tailwind CSS v4, Apollo against a WPGraphQL + WooGraphQL backend, Pinia, Algolia search. Node 24+, pnpm.
+Headless WooCommerce storefront: Nuxt 4 (`app/` directory, SSR), Vue 3.5 `<script setup lang="ts">`, strict TypeScript, Tailwind CSS v4, Apollo against a WPGraphQL + WooGraphQL backend, Pinia, Algolia search. Node 26+, pnpm.
 
 ## Commands
 
@@ -29,10 +29,7 @@ CI (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests, build, then e2
 
 **Data fetching.** All reads go through `useWooQuery` in `app/composables/useCatalog.ts`: `useAsyncData` wrapping `client.query` with `fetchPolicy: "no-cache"` and a `select` mapper. The query runs on the server during SSR and its result hydrates from the Nuxt payload, so Apollo's cache is effectively unused. Transform data (including sanitizing) inside `select` so server and client render the same values. GraphQL documents are `gql` strings in `app/graphql/` (`queries.ts`, `mutations.ts`, shared `fragments.ts`). Types are hand-written in `app/types/woo.ts`; there is no codegen, so keep them in sync with query fields.
 
-**WooCommerce session (cart identity).** WooGraphQL identifies the cart by a JWT in the `woocommerce-session` header. Three pieces cooperate:
-- `nuxt.config.ts` `apollo`: SSR posts straight to `PUBLIC_GRAPHQL_URL`; the browser posts to `/api/graphql` (`browserHttpEndpoint`). The token is sent from the `woocommerce-session` cookie as `woocommerce-session: Session <token>`.
-- `server/api/graphql.post.ts`: same-origin proxy (so WordPress needs no CORS headers). It forwards the body and session header upstream and relays the refreshed token back.
-- `app/plugins/woo-session.client.ts`: Apollo afterware that writes any new token from response headers into the cookie.
+**WooCommerce session (cart identity).** WooGraphQL identifies the cart by a JWT in the `woocommerce-session` header. The Nuxt plugin in `app/plugins/woo-session.ts` creates one Apollo client per app, sends the session cookie as `woocommerce-session: Session <token>` and updates the browser cookie from response headers. SSR posts directly to `PUBLIC_GRAPHQL_URL`. Browser requests use the same-origin proxy in `server/api/graphql.post.ts`, which forwards the request and relays the refreshed token.
 
 **Cart.** `app/stores/cart.ts` is a Pinia setup store, persisted to localStorage (`items`, `totals` only). Every mutation returns the full cart and is applied with `apply()`; there are no optimistic updates. `app/plugins/cart.client.ts` re-fetches the server cart on `app:mounted`. The cart drawer is rendered inside `<ClientOnly>` in `app/layouts/default.vue`, because cart state only exists on the client.
 

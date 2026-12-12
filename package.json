@@ -17,38 +17,38 @@
     "test:e2e": "playwright test"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.164",
+    "@iconify-json/lucide": "^1.2.165",
     "@nuxt/eslint": "^1.17.0",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/sanitize-html": "^2.16.2",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "nuxt": "^4.7.1",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   },
   "dependencies": {
-    "@apollo/client": "3.14.1",
+    "@apollo/client": "4.3.10",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "2.2.1",
     "@nuxtjs/algolia": "^1.11.2",
-    "@nuxtjs/apollo": "5.0.0-alpha.16",
     "@pinia/nuxt": "^1.0.3",
-    "graphql": "^16.14.2",
+    "graphql": "^17.1.0",
     "htmlparser2": "^12.0.0",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
+    "rxjs": "^7.8.2",
     "sanitize-html": "^2.18.2",
     "vee-validate": "^4.15.1",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vue": "^3.5.47",
     "yup": "^1.7.1"
   },
-  "packageManager": "pnpm@11.29.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=26"
   }

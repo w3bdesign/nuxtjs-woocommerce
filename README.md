@@ -32,7 +32,7 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - Strict TypeScript, checked with `pnpm typecheck` (vue-tsc), which fails on unknown components in templates
 - Tailwind CSS v4 with a CSS-first `@theme`: re-skin the whole store from the tokens in `app/assets/css/main.css`
 - Editorial design with light and dark mode, self-hosted fonts via `@nuxt/fonts`, and icons via `@nuxt/icon` (Lucide)
-- Nuxt Apollo with a single client and one WooCommerce session cookie; cart mutations return the updated cart directly
+- Apollo Client 4 with a Nuxt plugin and one WooCommerce session cookie; cart mutations return the updated cart directly
 - Same-origin GraphQL proxy (`server/api/graphql.post.ts`), so the store works without CORS headers on the WordPress side
 - Pinia setup store with `pinia-plugin-persistedstate`, so the cart survives reloads
 - Simple and variable products, stock status, and sale prices
@@ -74,7 +74,7 @@ The current release has been tested and is confirmed working with the following 
 
 3.  Clone or fork the repo, copy `.env.example` to `.env` and fill in the values (see [Environment variables](#environment-variables)), or set them in the configuration UI of your hosting provider
 
-4.  Install with `pnpm install` (Node 24+), then start the server with `pnpm dev`
+4.  Install with `pnpm install` (Node 26+), then start the server with `pnpm dev`
 
 5.  Enable the COD (Cash on Delivery) payment method in WooCommerce
 

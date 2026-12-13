@@ -173,3 +173,18 @@ test("header search can replace a query on the results page and go back", async 
   await expect(page.getByRole("main").getByRole("searchbox")).toHaveValue("test");
   await expect(page.getByRole("article")).toHaveCount(1);
 });
+
+test("header search shows only the label on desktop and only the icon on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/cart");
+  const header = page.getByRole("banner");
+  const search = header.getByRole("button", { name: "Search", exact: true });
+  const icon = search.locator(".iconify");
+  const label = search.getByText("Search", { exact: true });
+  await expect(label).toBeVisible();
+  await expect(icon).toBeHidden();
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(icon).toBeVisible();
+  await expect(label).toBeHidden();
+});

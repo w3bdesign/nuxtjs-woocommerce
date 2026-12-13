@@ -3,6 +3,7 @@ const cart = useCartStore();
 const { count } = storeToRefs(cart);
 const drawerOpen = useCartDrawer();
 const menuOpen = useMenu();
+const searchOpen = ref(false);
 
 // Header gains a backdrop only after the page has scrolled under it.
 const scrolled = ref(false);
@@ -46,7 +47,7 @@ watch(count, (next, prev) => {
 
       <nav aria-label="Primary" class="ml-auto hidden md:block">
         <ul class="flex items-center gap-7 text-[0.9375rem] font-medium">
-          <li v-for="link in NAV_LINKS" :key="link.to">
+          <li v-for="link in NAV_LINKS.filter((link) => link.to !== '/search')" :key="link.to">
             <NuxtLink
               :to="link.to"
               class="relative py-2 text-ink-2 transition-colors hover:text-ink focus-visible:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-500 after:ease-out-expo hover:after:scale-x-100 focus-visible:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none"
@@ -57,10 +58,18 @@ watch(count, (next, prev) => {
         </ul>
       </nav>
 
-      <div class="ml-auto flex items-center gap-1 md:ml-2">
-        <NuxtLink to="/search" class="grid size-10 place-items-center text-ink-2 hover:text-ink md:hidden" aria-label="Search">
-          <Icon name="lucide:search" class="size-5" />
-        </NuxtLink>
+      <div class="ml-auto flex items-center gap-1 md:ml-1 md:gap-8">
+        <button
+          type="button"
+          aria-label="Search"
+          aria-haspopup="dialog"
+          :aria-expanded="searchOpen"
+          class="grid size-10 place-items-center text-ink-2 hover:text-ink md:w-auto md:text-[0.9375rem] md:font-medium"
+          @click="searchOpen = true"
+        >
+          <Icon name="lucide:search" class="size-5 md:hidden" />
+          <span class="hidden md:inline">Search</span>
+        </button>
         <button
           type="button"
           class="relative -mr-2 flex h-10 items-center gap-2 rounded-xs px-2 text-sm font-medium"
@@ -83,5 +92,6 @@ watch(count, (next, prev) => {
         </button>
       </div>
     </div>
+    <LayoutSearch v-model:open="searchOpen" />
   </header>
 </template>

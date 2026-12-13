@@ -12,14 +12,26 @@ export const PRODUCTS_QUERY = gql`
   ${PRODUCT_CARD_FIELDS}
 `;
 
+export const PRODUCT_SLUGS_QUERY = gql`
+  query ProductSlugs($ids: [Int!]!, $first: Int!) {
+    products(first: $first, where: { include: $ids }) {
+      nodes {
+        databaseId
+        slug
+      }
+    }
+  }
+`;
+
 export const SEARCH_PRODUCTS_QUERY = gql`
-  query SearchProducts($search: String!) {
-    products(first: 24, where: { search: $search }) {
+  query SearchProducts($search: String!, $first: Int!, $after: String) {
+    products(first: $first, after: $after, where: { search: $search }) {
       nodes {
         ...ProductCardFields
       }
       pageInfo {
         hasNextPage
+        endCursor
       }
     }
   }

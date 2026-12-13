@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SEARCH_PRODUCTS_QUERY } from "~/graphql/queries";
 import type { ProductSummary } from "~/types/woo";
 
 interface AlgoliaProduct {
@@ -10,13 +11,21 @@ interface AlgoliaProduct {
   on_sale?: boolean;
 }
 
+interface AlgoliaClient {
+  initIndex(name: string): {
+    search(query: string, options: { hitsPerPage: number }): Promise<{ hits: AlgoliaProduct[]; nbHits: number }>;
+  };
+}
+
 useSeoMeta({ title: "Search", description: "Search the store." });
 
 const route = useRoute();
 const router = useRouter();
 const { indexName } = useRuntimeConfig().public;
-const { search } = useAlgoliaSearch(indexName || "dfweb");
-const result = shallowRef<Awaited<ReturnType<typeof search>> | null>(null);
+const { $apollo, $algolia } = useNuxtApp();
+// The Algolia module skips plugin registration when either build credential is missing.
+const algolia = $algolia as AlgoliaClient | undefined;
+const result = shallowRef<{ products: ProductSummary[]; count: number; hasMore: boolean } | null>(null);
 
 const query = ref(typeof route.query.q === "string" ? route.query.q : "");
 const loading = ref(false);
@@ -29,8 +38,8 @@ const failed = ref(false);
 const slugify = (name: string) =>
   name.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const products = computed<ProductSummary[]>(() =>
-  ((result.value?.hits ?? []) as unknown as AlgoliaProduct[]).map((hit) => ({
+function toProduct(hit: AlgoliaProduct): ProductSummary {
+  return {
     databaseId: Number(hit.objectID),
     name: hit.product_name,
     slug: slugify(hit.product_name),
@@ -39,8 +48,29 @@ const products = computed<ProductSummary[]>(() =>
     price: hit.sale_price || hit.regular_price || null,
     regularPrice: hit.regular_price ?? null,
     salePrice: hit.sale_price ?? null,
-  })),
-);
+  };
+}
+
+async function search(q: string) {
+  if (algolia) {
+    const index = algolia.initIndex(indexName || "dfweb");
+    const { hits, nbHits } = await index.search(q, { hitsPerPage: 24 });
+    return { products: hits.map(toProduct), count: nbHits, hasMore: false };
+  }
+
+  const { data } = await $apollo.query<{
+    products: { nodes: ProductSummary[]; pageInfo: { hasNextPage: boolean } };
+  }>({
+    query: SEARCH_PRODUCTS_QUERY,
+    variables: { search: q },
+    fetchPolicy: "no-cache",
+  });
+  if (!data?.products) throw new Error("The store returned no search data.");
+  const { nodes, pageInfo } = data.products;
+  return { products: nodes, count: nodes.length, hasMore: pageInfo.hasNextPage };
+}
+
+const products = computed(() => result.value?.products ?? []);
 
 /** Algolia answers an empty query with every product, so an empty box shows nothing instead. */
 function clearResults() {
@@ -57,13 +87,16 @@ async function run(q: string) {
   loading.value = true;
   failed.value = false;
   try {
-    const response = await search({ query: q, requestOptions: { hitsPerPage: 24 } });
+    const response = await search(q);
     // Ignore responses for a query the box no longer holds (cleared, or typed past).
     if (q === query.value) result.value = response;
   } catch {
-    failed.value = true;
+    if (q === query.value) {
+      result.value = null;
+      failed.value = true;
+    }
   } finally {
-    loading.value = false;
+    if (q === query.value) loading.value = false;
   }
 }
 
@@ -116,7 +149,7 @@ onMounted(() => input.value?.focus());
       <template v-else-if="failed">Search is unavailable right now. Try again in a moment.</template>
       <template v-else-if="loading && !result">Searching…</template>
       <template v-else-if="result">
-        {{ result.nbHits }} {{ result.nbHits === 1 ? "result" : "results" }} for “{{ query }}”
+        {{ result.count }}{{ result.hasMore ? "+" : "" }} {{ result.count === 1 ? "result" : "results" }} for “{{ query }}”
       </template>
     </p>
 

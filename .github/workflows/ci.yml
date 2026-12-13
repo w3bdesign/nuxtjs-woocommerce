@@ -17,9 +17,10 @@ concurrency:
 env:
   CI: true
   PUBLIC_GRAPHQL_URL: ${{ secrets.PUBLIC_GRAPHQL_URL }}
-  PUBLIC_ALGOLIA_INDEX_NAME: ${{ secrets.PUBLIC_ALGOLIA_INDEX_NAME }}
-  ALGOLIA_APPLICATION_ID: ${{ secrets.ALGOLIA_APPLICATION_ID }}
-  ALGOLIA_SEARCH_API_KEY: ${{ secrets.ALGOLIA_SEARCH_API_KEY }}
+  # Playwright intercepts search requests. Use dummy values even on fork PRs.
+  PUBLIC_ALGOLIA_INDEX_NAME: test-products
+  ALGOLIA_APPLICATION_ID: TESTAPP123
+  ALGOLIA_SEARCH_API_KEY: test-key
 
 jobs:
   # Make this job a required status check in branch protection
@@ -56,8 +57,12 @@ jobs:
           retention-days: 3
 
   e2e:
-    name: End-to-end (Playwright)
+    name: ${{ matrix.config == 'configured' && 'End-to-end (Playwright)' || format('Search ({0})', matrix.config) }}
     needs: quality
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [configured, missing-id, missing-key, unconfigured]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -70,16 +75,33 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: matrix.config == 'configured'
         with:
           name: nuxt-output
           path: .output/
+      # Algolia registers its plugin at build time, so changing the server env alone is insufficient.
+      - name: Build without complete Algolia configuration
+        if: matrix.config != 'configured'
+        env:
+          ALGOLIA_APPLICATION_ID: ${{ matrix.config == 'missing-key' && 'TESTAPP123' || '' }}
+          ALGOLIA_SEARCH_API_KEY: ${{ matrix.config == 'missing-id' && 'test-key' || '' }}
+          ALGOLIA_API_KEY: ''
+        run: pnpm build
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
       - name: Run Playwright tests
+        if: matrix.config == 'configured'
+        env:
+          SEARCH_PROVIDER: algolia
         run: pnpm test:e2e
+      - name: Verify GraphQL search fallback
+        if: matrix.config != 'configured'
+        env:
+          SEARCH_PROVIDER: graphql
+        run: pnpm test:e2e tests/search.spec.ts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.config }}
           path: playwright-report/
           retention-days: 14

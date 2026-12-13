@@ -39,7 +39,7 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - Slide-over cart built on the native `<dialog>` element
 - Product filters on `/products`: category, max price, size and colour, plus sorting
 - Cash-on-delivery checkout with vee-validate and Yup
-- Algolia search via `@nuxtjs/algolia`
+- Product search via Algolia or WooCommerce GraphQL
 - ESLint (`@nuxt/eslint`), Playwright end-to-end tests, and a GitHub Actions pull-request gate (lint, typecheck, build, e2e)
 
 ## Installation
@@ -49,7 +49,7 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - [woocommerce](https://wordpress.org/plugins/woocommerce) Ecommerce for WordPress.
 - [wp-graphql](https://wordpress.org/plugins/wp-graphql) Exposes GraphQL for WordPress.
 - [wp-graphql-woocommerce](https://github.com/wp-graphql/wp-graphql-woocommerce) Adds WooCommerce functionality to a WPGraphQL schema. Currently only confirmed to be working with version 0.62 of this plugin.
-- [wp-algolia-woo-indexer](https://github.com/w3bdesign/wp-algolia-woo-indexer) WordPress plugin coded by me. Sends WooCommerce products to Algolia. Required for search to work.
+- [wp-algolia-woo-indexer](https://github.com/w3bdesign/wp-algolia-woo-indexer) Sends WooCommerce products to Algolia. Only required for Algolia search.
 
 The product filters read the WooCommerce attributes `pa_size` and `pa_color` (Products → Attributes, with slugs `size` and `color`). Create both attributes, even if no product uses them yet: without them WPGraphQL has no `allPaSizes` / `allPaColors` fields and the `/products` query fails.
 
@@ -96,6 +96,8 @@ The current release has been tested and is confirmed working with the following 
 | `ALGOLIA_APPLICATION_ID` | Algolia application ID |
 | `ALGOLIA_SEARCH_API_KEY` | Algolia **search-only** API key (it is sent to the browser) |
 
+Search uses WooCommerce GraphQL if either Algolia credential is missing at build time. To enable Algolia, set both credentials and the index name before rebuilding. If a configured provider fails, the search page shows an error and lets shoppers retry.
+
 ## Scripts
 
 | Command | What it does |
@@ -106,7 +108,7 @@ The current release has been tested and is confirmed working with the following 
 | `pnpm lint` / `pnpm lint:fix` | ESLint (flat config via `@nuxt/eslint`) |
 | `pnpm format` | Prettier |
 | `pnpm test` / `pnpm test:watch` | Vitest unit tests for price parsing and the product filters (no network needed) |
-| `pnpm test:e2e` | Playwright tests on desktop and Pixel 7 using the live WooCommerce demo and a simulated Algolia search response. No orders are placed. |
+| `pnpm test:e2e` | Playwright tests on desktop and Pixel 7 using the live WooCommerce demo and simulated search responses. No orders are placed. |
 
 ## Project structure
 

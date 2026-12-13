@@ -6,16 +6,6 @@ import { expect, test, type Page } from "@playwright/test";
  * Nothing here places an order.
  */
 
-// Keep search independent of Algolia availability and changes to the live index.
-async function mockProductSearch(page: Page) {
-  await page.route("**/1/indexes/*/query**", async (route) => {
-    // Algolia sends JSON with a form content type, so parse the raw body.
-    const { query } = JSON.parse(route.request().postData() ?? "{}");
-    const hits = query === "test" ? [{ objectID: "123", product_name: "Test chair", regular_price: "199" }] : [];
-    await route.fulfill({ json: { hits, nbHits: hits.length } });
-  });
-}
-
 async function openFirstProduct(page: Page) {
   await page.goto("/products");
   const card = page.getByRole("main").getByRole("article").first();
@@ -120,26 +110,6 @@ test("checkout validates required fields without placing an order", async ({ pag
   await page.getByLabel("Email").fill("not-an-email");
   await expect(page.getByText("Enter an email like name@example.com")).toBeVisible();
   await expect(page).toHaveURL(/\/checkout$/);
-});
-
-test("search shows no products until something is typed", async ({ page }) => {
-  await mockProductSearch(page);
-  await page.goto("/search");
-  const box = page.getByRole("searchbox", { name: "Search products" });
-  await expect(page.getByText("Start typing to search the store.")).toBeVisible();
-  await expect(page.getByRole("main").getByRole("article")).toHaveCount(0);
-  await box.fill("test");
-  await expect(page.getByRole("article").getByRole("heading", { name: "Test chair" })).toBeVisible();
-  await box.fill("");
-  await expect(page.getByRole("main").getByRole("article")).toHaveCount(0);
-});
-
-test("search finds products", async ({ page }) => {
-  await mockProductSearch(page);
-  await page.goto("/search?q=test");
-  await expect(page.getByRole("searchbox", { name: "Search products" })).toHaveValue("test");
-  await expect(page.getByText("1 result for “test”")).toBeVisible();
-  await expect(page.getByRole("article").getByRole("heading", { name: "Test chair" })).toBeVisible();
 });
 
 test("categories link to category pages", async ({ page }) => {

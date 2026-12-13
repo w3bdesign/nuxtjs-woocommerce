@@ -12,6 +12,20 @@ export const PRODUCTS_QUERY = gql`
   ${PRODUCT_CARD_FIELDS}
 `;
 
+export const SEARCH_PRODUCTS_QUERY = gql`
+  query SearchProducts($search: String!) {
+    products(first: 24, where: { search: $search }) {
+      nodes {
+        ...ProductCardFields
+      }
+      pageInfo {
+        hasNextPage
+      }
+    }
+  }
+  ${PRODUCT_CARD_FIELDS}
+`;
+
 /**
  * The product list plus the fields the /products filters use. `allPaColors` and
  * `allPaSizes` exist only when the store has `pa_color` / `pa_size` attributes.

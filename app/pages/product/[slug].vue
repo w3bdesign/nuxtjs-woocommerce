@@ -17,6 +17,25 @@ useSeoMeta({
   ogDescription: description,
   ogImage: () => product.value?.image?.sourceUrl ?? undefined,
 });
+
+const { currency } = useRuntimeConfig().public;
+const productUrl = withSiteUrl(computed(() => `/product/${slug.value}`));
+
+useSchemaOrg(computed(() => {
+  const item = product.value;
+  if (!item) return [];
+  const category = item.productCategories?.nodes.find((c) => c.slug !== "uncategorized");
+  return [
+    productSchema(item, currency, productUrl.value),
+    defineBreadcrumb({
+      itemListElement: [
+        { name: "Products", item: "/products" },
+        ...(category ? [{ name: category.name, item: `/category/${category.slug}` }] : []),
+        { name: item.name, item: productUrl.value },
+      ],
+    }),
+  ];
+}));
 </script>
 
 <template>

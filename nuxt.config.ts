@@ -21,7 +21,22 @@ export default defineNuxtConfig({
     "@nuxt/icon",
     "@nuxt/image",
     "@nuxt/eslint",
+    "@nuxtjs/sitemap",
+    "nuxt-schema-org",
+    "@nuxt/hints",
   ],
+
+  site: {
+    name: "Nuxt WooCommerce",
+    url: process.env.NUXT_PUBLIC_SITE_URL,
+  },
+
+  sitemap: {
+    excludeAppSources: true,
+    urls: ["/", "/products", "/categories"],
+    sources: ["/api/sitemap"],
+    cacheMaxAgeSeconds: false,
+  },
 
   css: ["~/assets/css/main.css"],
 

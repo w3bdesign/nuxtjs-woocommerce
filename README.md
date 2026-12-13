@@ -40,6 +40,9 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - Product filters on `/products`: category, max price, size and colour, plus sorting
 - Cash-on-delivery checkout with vee-validate and Yup
 - Product search via Algolia or WooCommerce GraphQL
+- Server-rendered product offers and breadcrumbs via `nuxt-schema-org`
+- XML sitemap at `/sitemap.xml` via `@nuxtjs/sitemap`. Catalog URLs are cached for one hour. Static pages remain available when WooCommerce is offline.
+- Performance and hydration diagnostics via the Hints tab in Nuxt DevTools (`@nuxt/hints`)
 - ESLint (`@nuxt/eslint`), Playwright end-to-end tests, and a GitHub Actions pull-request gate (lint, typecheck, build, e2e)
 
 ## Installation
@@ -88,6 +91,7 @@ The current release has been tested and is confirmed working with the following 
 
 | Variable | Description |
 | --- | --- |
+| `NUXT_PUBLIC_SITE_URL` | Public storefront origin for structured data and sitemap URLs, e.g. `https://shop.example.com`. Set this in production. Leave blank locally to use the request origin. |
 | `PUBLIC_GRAPHQL_URL` | WPGraphQL endpoint, e.g. `https://example.com/graphql`. Its host is also allowed for `@nuxt/image`. |
 | `PUBLIC_CURRENCY` | ISO currency code used to format prices (default `NOK`) |
 | `PUBLIC_CURRENCY_LOCALE` | Locale used to format prices (default `nb-NO`) |

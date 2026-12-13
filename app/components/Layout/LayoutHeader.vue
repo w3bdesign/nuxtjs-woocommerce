@@ -69,7 +69,9 @@ watch(count, (next, prev) => {
           class="grid size-10 place-items-center text-ink-2 hover:text-ink md:w-auto md:text-[0.9375rem] md:font-medium"
           @click="searchOpen = true"
         >
-          <Icon name="lucide:search" class="size-5 md:hidden" />
+          <span class="flex md:hidden">
+            <Icon name="lucide:search" class="size-5" />
+          </span>
           <span class="hidden md:inline">Search</span>
         </button>
         <button

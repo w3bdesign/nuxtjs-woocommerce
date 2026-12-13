@@ -145,7 +145,7 @@ onBeforeUnmount(() => {
 
       <div class="pointer-events-none absolute inset-x-4 bottom-6 flex justify-center md:bottom-12">
         <h1 id="hero-heading" class="bg-ink px-6 py-3 text-center text-title font-bold text-paper md:px-12 md:py-4">
-          Good things, plainly sold.
+          Find your new favorite piece.
         </h1>
       </div>
     </section>

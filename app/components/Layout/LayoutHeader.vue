@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ref } from "vue";
+
 const cart = useCartStore();
 const { count } = storeToRefs(cart);
 const drawerOpen = useCartDrawer();

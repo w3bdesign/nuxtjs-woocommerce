@@ -15,7 +15,7 @@ export async function catalogSitemap(endpoint: string) {
       }
     }`;
     let after: string | null = null;
-    while (true) {
+    do {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -33,7 +33,7 @@ export async function catalogSitemap(endpoint: string) {
       after = pageInfo.endCursor;
       if (!after || cursors.has(after)) throw new Error("Invalid sitemap cursor");
       cursors.add(after);
-    }
+    } while (after);
     return urls;
   }
 

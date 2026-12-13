@@ -1,14 +1,21 @@
 <script setup lang="ts">
+import { computed, watch } from "vue";
+import { useProductSearch } from "~/composables/useProductSearch";
+
 useSeoMeta({ title: "Search", description: "Search the store." });
 
 const route = useRoute();
 const router = useRouter();
 const routeQuery = computed(() => typeof route.query.q === "string" ? route.query.q : "");
 const { query, result, loading, failed, run } = useProductSearch(24, routeQuery.value, (q) => {
-  if (q !== routeQuery.value) void router.replace({ query: q ? { q } : {} });
+  if (q !== routeQuery.value) {
+    void router.replace({ query: q ? { q } : {} });
+  }
 });
 watch(routeQuery, (q) => {
-  if (q !== query.value.trim()) query.value = q;
+  if (q !== query.value.trim()) {
+    query.value = q;
+  }
 });
 
 const products = computed(() => result.value?.products ?? []);

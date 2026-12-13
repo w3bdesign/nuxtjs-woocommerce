@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useProductSearch } from "~/composables/useProductSearch";
+
 const open = defineModel<boolean>("open", { required: true });
 const { query, loading, failed, result, run } = useProductSearch(5);
 const suggestions = useTemplateRef<HTMLUListElement>("suggestions");

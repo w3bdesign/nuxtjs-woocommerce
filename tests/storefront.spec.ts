@@ -33,6 +33,12 @@ async function addCurrentProductToCart(page: Page) {
   return cart;
 }
 
+test("production server renders the homepage before hydration", async ({ request }) => {
+  const response = await request.get("/");
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain("<title>Home · Nuxt WooCommerce</title>");
+});
+
 test("home renders hero and products", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Home · Nuxt WooCommerce");

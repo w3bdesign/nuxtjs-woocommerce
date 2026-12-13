@@ -5,7 +5,9 @@ const PORT = Number(process.env.PORT ?? 3000);
 const isCI = !!process.env.CI;
 const SERVER_ENTRY = ".output/server/index.mjs";
 // Reuse a build from an earlier CI step when there is one, otherwise build first.
-const ciServer = existsSync(SERVER_ENTRY) ? `node ${SERVER_ENTRY}` : `pnpm build && node ${SERVER_ENTRY}`;
+// Exercise Vercel's module resolution so missing server dependencies fail in CI.
+const startServer = `node --no-experimental-require-module ${SERVER_ENTRY}`;
+const ciServer = existsSync(SERVER_ENTRY) ? startServer : `pnpm build && ${startServer}`;
 
 /**
  * Locally the tests reuse a running `pnpm dev`. On CI they run against the

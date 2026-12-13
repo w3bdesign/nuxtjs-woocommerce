@@ -28,7 +28,9 @@ export default defineNuxtConfig({
   nitro: {
     // sanitize-html is CommonJS but require()s the ESM-only htmlparser2. Bundling it lets Rollup turn those
     // require() calls into imports at build time; left external, Vercel's runtime throws ERR_REQUIRE_ESM.
-    externals: { inline: ["sanitize-html"] },
+    // Nitro can trace only GraphQL's index.mjs while Vercel resolves index.js.
+    // Bundle Apollo and graphql-tag with GraphQL so their imports resolve at build time.
+    externals: { inline: ["sanitize-html", "@apollo/client", "graphql", "graphql-tag"] },
   },
 
   vite: {

@@ -12,6 +12,16 @@ useSeoMeta({
   title: () => category.value?.name ?? "Category",
   description: () => stripHtml(category.value?.description) || `Products in ${category.value?.name ?? "this category"}.`,
 });
+
+useSchemaOrg(computed(() => {
+  if (!category.value) return [];
+  return [defineBreadcrumb({
+    itemListElement: [
+      { name: "Categories", item: "/categories" },
+      { name: category.value.name, item: `/category/${slug.value}` },
+    ],
+  })];
+}));
 </script>
 
 <template>

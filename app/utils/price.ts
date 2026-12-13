@@ -42,6 +42,10 @@ export function parsePrice(raw: string | null | undefined): number | null {
   return Number.isFinite(value) ? value : null;
 }
 
+export function priceBounds(raw: string | null | undefined) {
+  return raw ? raw.replace(ENTITY, " ").split(/\s[-–]\s/).map(parsePrice) : [];
+}
+
 /** True when the raw price string describes a range ("kr 198 - kr 299"). */
 export function isPriceRange(raw: string | null | undefined): boolean {
   return !!raw && /\s[-–]\s/.test(raw.replace(ENTITY, " "));

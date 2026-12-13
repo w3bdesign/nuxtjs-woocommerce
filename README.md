@@ -39,7 +39,10 @@ A headless WooCommerce storefront built with Nuxt 4, Vue 3.5, TypeScript and Tai
 - Slide-over cart built on the native `<dialog>` element
 - Product filters on `/products`: category, max price, size and colour, plus sorting
 - Cash-on-delivery checkout with vee-validate and Yup
-- Product search via Algolia or WooCommerce GraphQL
+- Keyboard-accessible header suggestions and paginated search via Algolia or WooCommerce GraphQL
+- Server-rendered product offers and breadcrumbs via `nuxt-schema-org`
+- XML sitemap at `/sitemap.xml` via `@nuxtjs/sitemap`. Catalog URLs are cached for one hour. Static pages remain available when WooCommerce is offline.
+- Performance and hydration diagnostics via the Hints tab in Nuxt DevTools (`@nuxt/hints`)
 - ESLint (`@nuxt/eslint`), Playwright end-to-end tests, and a GitHub Actions pull-request gate (lint, typecheck, build, e2e)
 
 ## Installation
@@ -88,6 +91,7 @@ The current release has been tested and is confirmed working with the following 
 
 | Variable | Description |
 | --- | --- |
+| `NUXT_PUBLIC_SITE_URL` | Public storefront origin for structured data and sitemap URLs, e.g. `https://shop.example.com`. Set this in production. Leave blank locally to use the request origin. |
 | `PUBLIC_GRAPHQL_URL` | WPGraphQL endpoint, e.g. `https://example.com/graphql`. Its host is also allowed for `@nuxt/image`. |
 | `PUBLIC_CURRENCY` | ISO currency code used to format prices (default `NOK`) |
 | `PUBLIC_CURRENCY_LOCALE` | Locale used to format prices (default `nb-NO`) |
@@ -97,6 +101,14 @@ The current release has been tested and is confirmed working with the following 
 | `ALGOLIA_SEARCH_API_KEY` | Algolia **search-only** API key (it is sent to the browser) |
 
 Search uses WooCommerce GraphQL if either Algolia credential is missing at build time. To enable Algolia, set both credentials and the index name before rebuilding. If a configured provider fails, the search page shows an error and lets shoppers retry.
+
+### Search and product URLs
+
+The header shows up to five suggestions. Use the arrow keys to move between them, Enter to follow a suggestion or submit the search, and Escape to close. The full results page loads 24 products at a time. It uses the native `useAlgoliaSearch` composable for Algolia and cursor pagination for WooCommerce.
+
+For Algolia, keep `product_name`, image and price fields enabled in the indexer. To include the exact WordPress slug in each record, copy [nuxt-algolia-slugs.php](wordpress/nuxt-algolia-slugs.php) into `wp-content/mu-plugins/` on the WooCommerce site. Use a version of WP Algolia Woo Indexer that supports the `algowoo_product_record` filter. Run **Send products to Algolia** and check that records contain `product_slug`.
+
+For older records, the storefront looks up missing slugs by WooCommerce product ID in one GraphQL request per result page. It skips deleted products and keeps the order returned by Algolia.
 
 ## Scripts
 

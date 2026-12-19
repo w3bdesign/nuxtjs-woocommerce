@@ -201,8 +201,8 @@ importers:
         specifier: ^1.11.2
         version: 1.11.2(@vue/server-renderer@3.5.47)(debug@4.4.3(supports-color@10.2.2))(magicast@0.5.5)(supports-color@10.2.2)(vue@3.5.47(typescript@6.0.3))
       '@nuxtjs/sitemap':
-        specifier: ^9.4.0
-        version: 9.4.0(1b73ac0bf67846c5701bbb8f18f232f1)
+        specifier: ^9.4.1
+        version: 9.4.1(1b73ac0bf67846c5701bbb8f18f232f1)
       '@pinia/nuxt':
         specifier: ^1.0.3
         version: 1.0.3(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.4.0)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
@@ -1278,8 +1278,8 @@ packages:
   '@nuxtjs/algolia@1.11.2':
     resolution: {integrity: sha512-x22Sx6EQebvUmrEY5vDqSaTjNzmAaIA36TKR2Sn9WYM0lS7+tcVL2l3AKg0fUNTLHZz6kesoLMGsppX6cq5Lrw==}
 
-  '@nuxtjs/sitemap@9.4.0':
-    resolution: {integrity: sha512-S6oO/S0888EsyrxfNdYswx66sXkJmMcT1Y0segjdX6dvbl5EUdoTlWleJnecYg4cLLPCMJ+Urx98yvQAQFESQA==}
+  '@nuxtjs/sitemap@9.4.1':
+    resolution: {integrity: sha512-L+jnCSB7QYNP4235N8bqBALnu5YFsKfCpElx61nzk4DI7217ZLBJFy6NmbVcuZBh29URgfz90wp0O0a4eHxeNA==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       nuxt: ^4.6.0 || ^5.0.0
@@ -7050,7 +7050,7 @@ snapshots:
       - vue
       - vue-server-renderer
 
-  '@nuxtjs/sitemap@9.4.0(1b73ac0bf67846c5701bbb8f18f232f1)':
+  '@nuxtjs/sitemap@9.4.1(1b73ac0bf67846c5701bbb8f18f232f1)':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.4.0)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       consola: 3.4.2

@@ -20,7 +20,7 @@
     "@iconify-json/lucide": "^1.2.168",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/hints": "^1.1.7",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/sanitize-html": "^2.16.2",
     "eslint": "^10.17.0",

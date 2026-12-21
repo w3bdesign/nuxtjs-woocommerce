@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@apollo/client':
-        specifier: 4.3.11
-        version: 4.3.11(graphql@17.1.0)(react@19.3.1)(rxjs@7.8.2)
+        specifier: 4.3.12
+        version: 4.3.12(graphql@17.1.0)(react@19.3.1)(rxjs@7.8.2)
       '@nuxt/fonts':
         specifier: ^1.2.2
         version: 1.2.2(@babel/parser@7.29.19)(@devframes/agentic@1.4.0)(@nuxt/schema@4.7.1)(cac@7.1.1)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(jiti@2.7.0)(lightningcss@1.33.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(postcss@8.5.35)(rolldown@1.4.0)(rollup@4.70.2)(srvx@1.0.8)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -356,8 +356,8 @@ packages:
     peerDependencies:
       '@types/json-schema': ^7.0.15
 
-  '@apollo/client@4.3.11':
-    resolution: {integrity: sha512-+3zqBQ9/AHvz+SxvAuo2LmzpsCCbHdWlqP58zicdI/W0vIM2cvvHnZnEaazEMte/0v/h0Vcvhigf0MjnnV3r2g==}
+  '@apollo/client@4.3.12':
+    resolution: {integrity: sha512-F8jASAE9F1J+5G89rq3Lsl/8wKOR1jgTxR8Hwryt9ns0FOIMyiNvx216FyQmwg9Ar0pCr267t5oKXGWK24SPnQ==}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
       graphql-ws: ^5.5.5 || ^6.0.3
@@ -5609,7 +5609,7 @@ snapshots:
       '@types/json-schema': 7.0.15
       js-yaml: 4.3.3
 
-  '@apollo/client@4.3.11(graphql@17.1.0)(react@19.3.1)(rxjs@7.8.2)':
+  '@apollo/client@4.3.12(graphql@17.1.0)(react@19.3.1)(rxjs@7.8.2)':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@wry/caches': 1.0.1

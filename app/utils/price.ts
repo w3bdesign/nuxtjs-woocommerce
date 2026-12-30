@@ -28,7 +28,8 @@ function decimalSeparator(cleaned: string): Separator | null {
 export function parsePrice(raw: string | null | undefined): number | null {
   if (!raw) return null;
   const first = raw.replace(ENTITY, " ").split(/\s[-–]\s/)[0] ?? "";
-  const cleaned = first.replace(/[^\d.,-]/g, "");
+  // Strip the period in "kr." before removing letters so it cannot become a decimal separator.
+  const cleaned = first.replace(/(?<=\p{L})\./gu, "").replace(/[^\d.,-]/g, "");
   if (!/\d/.test(cleaned)) return null;
 
   const decimalSep = decimalSeparator(cleaned);

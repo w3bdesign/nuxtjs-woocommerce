@@ -5,6 +5,11 @@ const product = { databaseId: 1, name: "Chair", slug: "chair", type: "SIMPLE", p
 const url = "https://shop.example.com/product/chair";
 
 describe("product schema", () => {
+  it("keeps the decimal amount when a currency suffix ends in a period", () => {
+    const schema = productSchema({ ...product, price: "19,99&nbsp;kr." }, "DKK", url);
+    expect(schema.offers).toMatchObject({ price: 19.99, priceCurrency: "DKK" });
+  });
+
   it("uses the current sale price and strips description markup", () => {
     const schema = productSchema({
       ...product,

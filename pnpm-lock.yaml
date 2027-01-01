@@ -187,7 +187,7 @@ importers:
     dependencies:
       '@apollo/client':
         specifier: 4.3.12
-        version: 4.3.12(graphql@17.1.0)(react@19.3.1)(rxjs@7.8.2)
+        version: 4.3.12(graphql@17.2.0)(react@19.3.1)(rxjs@7.8.2)
       '@nuxt/fonts':
         specifier: ^1.2.2
         version: 1.2.2(@babel/parser@7.29.19)(@devframes/agentic@1.4.0)(@nuxt/schema@4.7.1)(cac@7.1.1)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(jiti@2.7.0)(lightningcss@1.33.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(postcss@8.5.35)(rolldown@1.4.0)(rollup@4.70.2)(srvx@1.0.8)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -207,8 +207,8 @@ importers:
         specifier: ^1.0.3
         version: 1.0.3(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3)))(rolldown@1.4.0)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       graphql:
-        specifier: ^17.1.0
-        version: 17.1.0
+        specifier: ^17.2.0
+        version: 17.2.0
       htmlparser2:
         specifier: ^12.0.0
         version: 12.0.0
@@ -3446,8 +3446,8 @@ packages:
     peerDependencies:
       graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  graphql@17.1.0:
-    resolution: {integrity: sha512-JKCOa7rSQNrket/JFhuua86hljUO+IIpyUHfKxlKD6FEfbrLX8jc1FDrA0KPKI+s8OspBCF/5npYccAICHXPpQ==}
+  graphql@17.2.0:
+    resolution: {integrity: sha512-lK/IAo0D0XU7U9cdLRhPtcNT1YzqSf1F4sutsrZhYNDe/pro6sRWk3gWGX6bhximts3AVh7Td1sPoMNSr+w1/w==}
     engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
 
   gzip-size@7.0.0:
@@ -5609,14 +5609,14 @@ snapshots:
       '@types/json-schema': 7.0.15
       js-yaml: 4.3.3
 
-  '@apollo/client@4.3.12(graphql@17.1.0)(react@19.3.1)(rxjs@7.8.2)':
+  '@apollo/client@4.3.12(graphql@17.2.0)(react@19.3.1)(rxjs@7.8.2)':
     dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.2.0)
       '@wry/caches': 1.0.1
       '@wry/equality': 0.5.7
       '@wry/trie': 0.5.0
-      graphql: 17.1.0
-      graphql-tag: 2.13.0(graphql@17.1.0)
+      graphql: 17.2.0
+      graphql-tag: 2.13.0(graphql@17.2.0)
       optimism: 0.18.1
       rxjs: 7.8.2
       tslib: 2.9.1
@@ -6050,9 +6050,9 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@graphql-typed-document-node/core@3.2.0(graphql@17.1.0)':
+  '@graphql-typed-document-node/core@3.2.0(graphql@17.2.0)':
     dependencies:
-      graphql: 17.1.0
+      graphql: 17.2.0
 
   '@html-validate/stylish@6.2.0': {}
 
@@ -9099,12 +9099,12 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  graphql-tag@2.13.0(graphql@17.1.0):
+  graphql-tag@2.13.0(graphql@17.2.0):
     dependencies:
-      graphql: 17.1.0
+      graphql: 17.2.0
       tslib: 2.9.1
 
-  graphql@17.1.0: {}
+  graphql@17.2.0: {}
 
   gzip-size@7.0.0:
     dependencies:
